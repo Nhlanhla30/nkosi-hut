@@ -107,7 +107,9 @@ const jsonLd = {
     { "@type": "AdministrativeArea", name: "Gauteng" },
     { "@type": "Country", name: "South Africa" },
   ],
-  sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
+  // Only profiles that are actually set. An empty string in sameAs would
+  // claim a profile that does not exist.
+  sameAs: [siteConfig.links.github, siteConfig.links.linkedin].filter(Boolean),
 };
 
 export default function RootLayout({

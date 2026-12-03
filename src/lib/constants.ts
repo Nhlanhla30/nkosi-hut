@@ -13,7 +13,10 @@ export const siteConfig = {
   whatsappDisplay: "065 990 6572",
   links: {
     github: "https://github.com/Nhlanhla30",
-    linkedin: "https://www.linkedin.com/in/nhlanhla-nkosi-21400b188",
+    // Company LinkedIn page. Left empty on purpose: the personal profile was
+    // removed from the site, and every place that reads this skips LinkedIn
+    // while it is blank. Set it to a company page URL to bring it back.
+    linkedin: "",
   },
 };
 

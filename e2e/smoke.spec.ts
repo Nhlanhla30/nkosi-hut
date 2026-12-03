@@ -67,3 +67,23 @@ test("the whatsapp button points at our number", async ({ page }) => {
   await expect(button).toBeVisible();
   await expect(button).toHaveAttribute("href", /wa\.me\/27659906572/);
 });
+
+// The personal LinkedIn profile was removed from the site. This guards the
+// footer, the JSON-LD sameAs list and anywhere else it could creep back in.
+test("no personal LinkedIn profile is linked anywhere", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await request.get("/sitemap.xml");
+  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1]).pathname
+  );
+
+  for (const path of paths) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html, `${path} should not link a personal LinkedIn profile`).not.toContain(
+      "linkedin.com/in/"
+    );
+  }
+});
