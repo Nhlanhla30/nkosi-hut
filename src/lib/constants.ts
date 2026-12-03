@@ -186,9 +186,15 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Nhlanhla moved our website to new hosting and took care of the domain, SSL and deployment from start to finish. Updates now go live automatically when we push changes, and the site is monitored so we know it stays up. Quick, clear and professional throughout.",
+      "Nkosi Hut moved our website to new hosting and took care of the domain, SSL and deployment from start to finish. Updates now go live automatically when we push changes, and the site is monitored so we know it stays up. Quick, clear and professional throughout.",
     attribution: "FJS Holding",
     context: "Deployment and hosting",
+  },
+  {
+    quote:
+      "Nkosi Hut took the time to understand what ReaLogix stands for before designing anything. We planned the direction together, worked through the revisions until every detail was right, and the final logo captures exactly what we mean by growing on the move.",
+    attribution: "ReaLogix",
+    context: "Logo design",
   },
 ];
 
@@ -222,13 +228,13 @@ export const pricing = [
   },
   {
     name: "Apps and systems",
-    price: "from R35,000",
+    price: "Custom quote",
     features: [
       "Web apps, booking and management systems",
-      "Mobile apps from R60,000",
-      "Quoted after a free 30 minute call",
+      "iOS and Android mobile apps",
+      "Fixed quote once you complete our project brief",
     ],
-    ctaLabel: "Book a call",
+    ctaLabel: "Request a quote",
     ctaHref: "/contact",
   },
 ] as const;

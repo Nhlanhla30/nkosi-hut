@@ -196,7 +196,7 @@ export default function AboutPage() {
             <div className="rounded-3xl bg-brand-primary p-[clamp(56px,8vw,100px)] text-center">
               <div>
                 <span className="block font-mono text-xs uppercase tracking-[0.2em] text-white/75">
-                  Start the conversation
+                  Start a project
                 </span>
                 <h2 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight tracking-tight text-white">
                   Ready to transform your business
@@ -204,14 +204,15 @@ export default function AboutPage() {
                   with technology?
                 </h2>
                 <p className="mx-auto mt-5 max-w-[44ch] text-[1rem] leading-relaxed text-white/85">
-                  Let&apos;s have a conversation about where your business is
-                  headed and how we can help you get there.
+                  Tell us where your business is headed and how we can help
+                  you get there. Every project starts with a written brief and
+                  a fixed quote.
                 </p>
                 <Link
                   href="/contact"
                   className="group mt-10 inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3.5 text-[0.95rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
                 >
-                  Start a Conversation
+                  Send us your brief
                   <ArrowRight
                     size={16}
                     className="transition-transform duration-200 group-hover:translate-x-1"
