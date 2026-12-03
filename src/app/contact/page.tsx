@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig, whatsappLink } from "@/lib/constants";
+import { servicePages } from "@/content/services";
 import {
   Send,
   CheckCircle,
@@ -14,14 +15,24 @@ import {
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeelgdpb";
 
+// The five live services plus a catch-all. Values are the labels themselves,
+// so the Formspree submission reads as plain English.
+const OTHER_OPTION = "Something else";
+
 const serviceOptions = [
-  "Website Development",
-  "Mobile App Development",
-  "UI/UX Design",
-  "Cloud & DevOps Solutions",
-  "Full Digital Transformation",
-  "Other",
+  ...servicePages.map((page) => page.navLabel),
+  OTHER_OPTION,
 ];
+
+// Maps the ?service=<slug> parameter that the service pages link with onto
+// the matching dropdown label.
+function labelForSlug(slug: string | null): string {
+  if (!slug) {
+    return "";
+  }
+  const match = servicePages.find((page) => page.slug === slug);
+  return match ? match.navLabel : "";
+}
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -41,6 +52,18 @@ export default function ContactPage() {
     service: "",
     message: "",
   });
+
+  // Preselect the service when arriving from a service page's "Request a
+  // quote" button. Read here rather than through useSearchParams, which would
+  // require a Suspense boundary and drop the form out of the prerendered HTML
+  // for what is only a convenience.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("service");
+    const label = labelForSlug(slug);
+    if (label) {
+      setFormData((prev) => ({ ...prev, service: label }));
+    }
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<

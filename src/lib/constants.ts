@@ -17,6 +17,10 @@ export const siteConfig = {
   },
 };
 
+// Stable @id for the ProfessionalService entity in the root layout. Service
+// schemas on the service pages reference it instead of repeating the studio.
+export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
+
 // Prefilled text for every WhatsApp entry point.
 export const whatsappMessage =
   "Hi Nkosi Hut, I would like to discuss a project.";
@@ -41,11 +45,13 @@ export const navLinks = [
   { label: "About", href: "/about" },
 ] as const;
 
-// number drives the circuit graphic lookup in Services.tsx. Cards are not
-// linked anywhere yet; dedicated service pages land in a later pass.
+// number drives the circuit graphic lookup in Services.tsx, and slug points
+// each card at its page under /services. The slugs must match the entries in
+// src/content/services.ts, which is where those pages get their content.
 export const services = [
   {
     number: "01",
+    slug: "websites",
     title: "Websites and web apps",
     description:
       "Business websites, booking platforms and internal systems built on modern frameworks. Fast on phones, set up for Google, and easy for you to update.",
@@ -53,6 +59,7 @@ export const services = [
   },
   {
     number: "02",
+    slug: "mobile-apps",
     title: "Mobile apps",
     description:
       "iOS and Android apps from a single codebase, taken from first prototype all the way to App Store and Play Store release.",
@@ -60,6 +67,7 @@ export const services = [
   },
   {
     number: "03",
+    slug: "testing-qa",
     title: "Testing and QA",
     description:
       "Automated tests that catch problems before your customers do. We test everything we build, and we can add test coverage to software you already have.",
@@ -67,6 +75,7 @@ export const services = [
   },
   {
     number: "04",
+    slug: "devops-cloud",
     title: "DevOps and cloud",
     description:
       "CI/CD pipelines, cloud hosting and monitoring, so every update ships safely and your site stays online.",
@@ -74,10 +83,19 @@ export const services = [
   },
   {
     number: "05",
+    slug: "design",
     title: "Design",
     description:
       "Logos, brand identities and interfaces that make your business look as good as it works.",
     tags: ["Figma", "Logos", "UI design", "Branding"],
+  },
+  {
+    number: "06",
+    slug: "security-review",
+    title: "Security reviews",
+    description:
+      "Find and fix the security gaps that AI-built and older sites often ship with: exposed keys, open databases and unprotected logins.",
+    tags: ["OWASP", "Secrets scanning", "Dependency audits", "POPIA"],
   },
 ] as const;
 
@@ -117,21 +135,21 @@ export const processSteps = [
 export const projects = [
   {
     number: "01",
-    role: "Full Build - Web App",
+    role: "Web app build",
     title: "Stencil",
     description:
       "A booking platform for tattoo studios. Clients book appointments and pay deposits online, with funds held securely for the artist until the session.",
   },
   {
     number: "02",
-    role: "Full Build - Mobile App",
+    role: "Mobile app build",
     title: "LJ Trading",
     description:
       "A workforce management app for construction teams. Time tracking, vehicle logs and project oversight, all from the field.",
   },
   {
     number: "03",
-    role: "Deployment & Hosting",
+    role: "Deployment and hosting",
     title: "FJS Holding",
     description:
       "Handled deployment, DNS, SSL and hosting for this engineering firm's site, delivering a fast, secure, production-ready launch.",
@@ -171,8 +189,11 @@ export const tools = [
   "Playwright",
 ] as const;
 
-// Credentials rendered as a single footer line. Add new entries here.
-export const credentials = ["ISTQB Certified Tester"] as const;
+// Certifications, rendered in the about page block and the footer line.
+// ISTQB certifies individuals rather than companies, so entries here name
+// the certification, and the prose around it says our testing is led by a
+// certified tester rather than claiming the company holds it.
+export const credentials = ["ISTQB Certified"] as const;
 
 // Client quotes. The testimonial section renders nothing when this is empty,
 // so a quote can be pulled by deleting its entry. Typed rather than "as const"
@@ -209,6 +230,7 @@ export const pricing = [
       "Custom design, built mobile first",
       "Contact form and WhatsApp link",
       "Basic SEO and Google Business Profile setup",
+      "Automated checks and CI/CD deployment",
     ],
     ctaLabel: "Start a project",
     ctaHref: "/contact",
@@ -221,7 +243,7 @@ export const pricing = [
       "Content you can edit yourself",
       "Blog and analytics",
       "Full on-page SEO",
-      "Automated tests and CI/CD deployment",
+      "Automated checks and CI/CD deployment",
     ],
     ctaLabel: "Start a project",
     ctaHref: "/contact",
@@ -241,7 +263,7 @@ export const pricing = [
 
 // Quiet line under the pricing cards, then the billing note below it.
 export const pricingNote =
-  "Care plans from R450 a month. Logos from R1,800. Website quality audits from R2,500.";
+  "Logos from R1,200. Care plans from R450 a month. Website audits from R2,500. App security reviews from R4,500.";
 
 export const pricingFinePrint =
   "Domain registration and third party services are billed at cost and registered in your name.";

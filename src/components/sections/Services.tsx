@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { services } from "@/lib/constants";
 import {
@@ -8,6 +10,7 @@ import {
   TestCircuit,
   CloudCircuit,
   DesignCircuit,
+  SecurityCircuit,
 } from "@/components/sections/ServiceCircuits";
 
 const circuitMap = {
@@ -16,19 +19,8 @@ const circuitMap = {
   "03": TestCircuit,
   "04": CloudCircuit,
   "05": DesignCircuit,
+  "06": SecurityCircuit,
 };
-
-// Five cards on a 6-column desktop grid: three across the top at two columns
-// each, then two wider cards at three columns each. At the 2-column tablet
-// breakpoint the last card spans the full row, so no layout leaves an orphan.
-// h-full on the reveal wrapper lets the cards in a row match heights.
-const cardSpans = [
-  "h-full lg:col-span-2",
-  "h-full lg:col-span-2",
-  "h-full lg:col-span-2",
-  "h-full lg:col-span-3",
-  "h-full md:col-span-2 lg:col-span-3",
-];
 
 export function Services() {
   return (
@@ -50,19 +42,16 @@ export function Services() {
         </Reveal>
 
         {/* -- Cards grid -- */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => {
             const Circuit = circuitMap[service.number as keyof typeof circuitMap];
 
             return (
-              <Reveal
-                key={service.number}
-                delay={i * 0.08}
-                className={cardSpans[i]}
-              >
+              <Reveal key={service.number} delay={i * 0.06} className="h-full">
                 <div className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_14px_36px_rgba(16,32,26,0.08)]">
-                  {/* Circuit graphic. Capped so the wider bottom-row cards do
-                      not scale the artwork up out of proportion. */}
+                  {/* Circuit graphic. Capped so the wide two-column cards at
+                      the tablet breakpoint do not scale the artwork up out of
+                      proportion. */}
                   <div className="px-6 pt-8 pb-6">
                     <div className="mx-auto w-full max-w-[400px]">
                       <Circuit />
@@ -96,6 +85,21 @@ export function Services() {
                         </span>
                       ))}
                     </div>
+
+                    {/* Stretched link: the after pseudo-element covers the
+                        whole card, so the card is the click target while the
+                        accessible name stays short and names the service. */}
+                    <Link
+                      href={`/services/${service.slug}`}
+                      aria-label={`${service.title}: learn more`}
+                      className="mt-7 inline-flex items-center gap-1.5 self-start text-[0.875rem] font-semibold text-brand-primary after:absolute after:inset-0 after:content-['']"
+                    >
+                      Learn more
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform duration-200 group-hover:translate-x-1"
+                      />
+                    </Link>
                   </div>
                 </div>
               </Reveal>

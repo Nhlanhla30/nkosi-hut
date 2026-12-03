@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileMenuProvider } from "@/components/layout/MobileMenuProvider";
 import { WhatsappButton } from "@/components/ui/WhatsappButton";
+import { siteConfig, ORGANIZATION_ID } from "@/lib/constants";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -80,25 +81,38 @@ export const metadata: Metadata = {
   },
 };
 
-// JSON-LD Structured Data
+// JSON-LD Structured Data.
+//
+// A ProfessionalService rather than a plain Organization, with a stable @id
+// that the Service schema on each service page points at as its provider.
+// No street address: Nkosi Hut is a service area business, so only the
+// locality, region and country are published. No review or rating markup.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Nkosi Hut",
-  url: "https://nkosihut.co.za",
-  logo: "https://nkosihut.co.za/images/logo-color.svg",
+  "@type": "ProfessionalService",
+  "@id": ORGANIZATION_ID,
+  name: siteConfig.name,
+  legalName: siteConfig.legalName,
+  url: siteConfig.url,
+  logo: `${siteConfig.url}/images/logo-color.svg`,
+  image: `${siteConfig.url}/images/og-image.png`,
   description: siteDescription,
+  email: siteConfig.email,
+  ...(siteConfig.whatsappNumber
+    ? { telephone: `+${siteConfig.whatsappNumber}` }
+    : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: "Johannesburg",
     addressRegion: "Gauteng",
     addressCountry: "ZA",
   },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    email: "nhlanhla@nkosihut.co.za",
-  },
+  areaServed: [
+    { "@type": "City", name: "Johannesburg" },
+    { "@type": "AdministrativeArea", name: "Gauteng" },
+    { "@type": "Country", name: "South Africa" },
+  ],
+  sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
 };
 
 export default function RootLayout({

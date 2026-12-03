@@ -21,6 +21,22 @@
     background: rgba(138, 190, 83, 0.35);
     color: #10201a;
   }
+
+  /* Keyboard focus only. Some browsers show their default focus ring after a
+     mouse click on a link, which is where the stray blue outline came from.
+     :focus-visible limits the ring to keyboard and other non-pointer focus,
+     and the :not() guard leaves the browser default in place for anything
+     that does not support :focus-visible, so focus is never invisible.
+     Colour is brand-primary; utilities still win where a control styles its
+     own focus, such as the form fields on the contact page. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #176331;
+    outline-offset: 2px;
+  }
 }
 
 /* ========================================

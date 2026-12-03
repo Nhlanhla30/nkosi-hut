@@ -683,3 +683,152 @@ export function TestCircuit() {
     </svg>
   );
 }
+
+// -- Security reviews --
+// Same outer frame and routing traces as the others. Interior is a shield
+// drawn as a circuit trace, with side traces feeding into it and a padlock
+// node at the centre.
+export function SecurityCircuit() {
+  return (
+    <svg
+      viewBox="0 0 280 86"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full"
+      aria-hidden="true"
+    >
+      {/* -- Left routing traces -- same entry points as WebCircuit */}
+      <polyline
+        points="0,22 30,22 30,14 60,14"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="0" y1="40" x2="60" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="0,58 30,58 30,66 60,66"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="30" cy="22" r="2" fill="#176331" />
+      <circle cx="30" cy="58" r="2" fill="#176331" />
+
+      {/* -- Right routing traces -- */}
+      <polyline
+        points="220,14 250,14 250,22 280,22"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="220" y1="40" x2="280" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="220,66 250,66 250,58 280,58"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="250" cy="22" r="2" fill="#176331" />
+      <circle cx="250" cy="58" r="2" fill="#176331" />
+
+      {/* -- Outer frame -- corner brackets in brand lime */}
+      <path d="M 74 8 L 60 8 L 60 22"     stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 8 L 220 8 L 220 22"  stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 60 66 L 60 78 L 74 78"   stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 78 L 220 78 L 220 66" stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* Frame side edges */}
+      <line x1="60"  y1="22" x2="60"  y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+      <line x1="220" y1="22" x2="220" y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+
+      {/* Top bar */}
+      <line x1="60" y1="22" x2="220" y2="22" stroke="#8abe53" strokeWidth="0.75" opacity="0.65" />
+
+      {/* -- Traces feeding the shield from both sides -- */}
+      <polyline points="66,32 94,32 102,40" stroke="#176331" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+      <line x1="66" y1="48" x2="104" y2="48" stroke="#176331" strokeWidth="0.75" opacity="0.5" />
+      <polyline points="66,62 94,62 104,56" stroke="#176331" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
+      <polyline points="214,32 186,32 178,40" stroke="#176331" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+      <line x1="214" y1="48" x2="176" y2="48" stroke="#176331" strokeWidth="0.75" opacity="0.5" />
+      <polyline points="214,62 186,62 176,56" stroke="#176331" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
+      <circle cx="94" cy="32" r="1.5" fill="#8abe53" opacity="0.6" />
+      <circle cx="186" cy="32" r="1.5" fill="#8abe53" opacity="0.6" />
+
+      {/* -- Shield outline -- stroke only, no fill */}
+      <path
+        d="M 140,24 L 112,32 L 112,47 Q 112,61 140,74 Q 168,61 168,47 L 168,32 Z"
+        stroke="#176331"
+        strokeWidth="1"
+        strokeLinejoin="round"
+        opacity="0.75"
+      />
+
+      {/* Inner shield rule, echoing the trace inside the outline */}
+      <path
+        d="M 140,29 L 117,35.5 L 117,46.5 Q 117,58 140,68.5"
+        stroke="#8abe53"
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+
+      {/* -- Padlock at the centre -- */}
+      {/* Shackle */}
+      <path
+        d="M 135.5,46 L 135.5,41.5 Q 135.5,37 140,37 Q 144.5,37 144.5,41.5 L 144.5,46"
+        stroke="#8abe53"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      {/* Body */}
+      <rect
+        x="132" y="46" width="16" height="12" rx="2"
+        stroke="#176331" strokeWidth="1" opacity="0.85"
+      />
+      {/* Keyhole */}
+      <circle cx="140" cy="50.5" r="1.4" fill="#8abe53" />
+      <line x1="140" y1="51.5" x2="140" y2="54.5" stroke="#8abe53" strokeWidth="1" strokeLinecap="round" />
+
+      {/* -- Nodes -- */}
+      {/* Shield vertices */}
+      <circle cx="140" cy="24" r="2.5" fill="#8abe53" />
+      <circle cx="112" cy="32" r="2"   fill="#8abe53" opacity="0.9" />
+      <circle cx="168" cy="32" r="2"   fill="#8abe53" opacity="0.9" />
+      <circle cx="140" cy="74" r="2.5" fill="#8abe53" />
+
+      {/* Corner frame nodes */}
+      <circle cx="60"  cy="8"  r="3" fill="#8abe53" />
+      <circle cx="220" cy="8"  r="3" fill="#8abe53" />
+      <circle cx="60"  cy="78" r="3" fill="#8abe53" />
+      <circle cx="220" cy="78" r="3" fill="#8abe53" />
+
+      {/* Bar junction nodes */}
+      <circle cx="60"  cy="22" r="1.8" fill="#8abe53" opacity="0.85" />
+      <circle cx="220" cy="22" r="1.8" fill="#8abe53" opacity="0.85" />
+      <circle cx="140" cy="22" r="1.8" fill="#8abe53" opacity="0.7"  />
+
+      {/* Mid-frame attach nodes */}
+      <circle cx="60"  cy="40" r="2" fill="#8abe53" opacity="0.9" />
+      <circle cx="220" cy="40" r="2" fill="#8abe53" opacity="0.9" />
+
+      {/* -- Hover highlight layer -- */}
+      <g className="opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+        <line x1="60" y1="8"  x2="220" y2="8"  stroke="#8abe53" strokeWidth="0.8" opacity="0.55" />
+        <line x1="60" y1="78" x2="220" y2="78" stroke="#8abe53" strokeWidth="0.8" opacity="0.45" />
+        <circle cx="60"  cy="8"  r="5.5" stroke="#8abe53" strokeWidth="0.75" fill="none" opacity="0.55" />
+        <circle cx="220" cy="8"  r="5.5" stroke="#8abe53" strokeWidth="0.75" fill="none" opacity="0.55" />
+        <circle cx="140" cy="22" r="4"   stroke="#8abe53" strokeWidth="0.8"  fill="none" opacity="0.6"  />
+        <circle cx="60"  cy="40" r="4"   stroke="#8abe53" strokeWidth="0.6"  fill="none" opacity="0.5"  />
+        <circle cx="220" cy="40" r="4"   stroke="#8abe53" strokeWidth="0.6"  fill="none" opacity="0.5"  />
+        {/* Shield apex and padlock halos */}
+        <circle cx="140" cy="24" r="5"   stroke="#8abe53" strokeWidth="0.75" fill="none" opacity="0.55" />
+        <circle cx="140" cy="50" r="15"  stroke="#8abe53" strokeWidth="0.6"  fill="none" opacity="0.4"  />
+      </g>
+    </svg>
+  );
+}

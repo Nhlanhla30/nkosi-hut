@@ -1,18 +1,15 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig, tools, credentials, whatsappLink } from "@/lib/constants";
+import { servicePages } from "@/content/services";
 
-// Every entry points somewhere real. Service links share the services
-// section until the dedicated service pages land, and mirror the five
-// services on the homepage.
+// Every entry points somewhere real.
 const footerLinks = {
-  services: [
-    { label: "Websites and web apps", href: "/#services" },
-    { label: "Mobile apps", href: "/#services" },
-    { label: "Testing and QA", href: "/#services" },
-    { label: "DevOps and cloud", href: "/#services" },
-    { label: "Design", href: "/#services" },
-  ],
+  // Built from the content file so a new service page appears here on its own.
+  services: servicePages.map((page) => ({
+    label: page.navLabel,
+    href: `/services/${page.slug}`,
+  })),
   company: [
     { label: "About", href: "/about" },
     { label: "Our work", href: "/#work" },

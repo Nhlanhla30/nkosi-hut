@@ -1,70 +1,45 @@
 "use client";
 
-import { Reveal } from "@/components/ui/Reveal";
 import Link from "next/link";
 import {
   ArrowRight,
-  Lightbulb,
-  TrendingUp,
-  Shield,
-  Users,
-  Cpu,
-  BarChart3,
-  Globe,
-  Workflow,
+  FileText,
+  FlaskConical,
+  GitBranch,
+  KeyRound,
 } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
+import { CtaBanner } from "@/components/sections/CtaBanner";
+import { siteConfig, credentials } from "@/lib/constants";
+import { servicePages } from "@/content/services";
 
-const values = [
+// Principles describe how the studio actually works, and each one is
+// something a client can hold us to on their own project. No invented
+// statistics, client counts, years in business or turnaround times.
+const principles = [
   {
-    icon: Lightbulb,
-    title: "Innovation First",
+    icon: FileText,
+    title: "A fixed quote from a written brief",
     description:
-      "We stay ahead of the curve, adopting modern technologies and approaches that give your business a competitive edge in the digital landscape.",
+      "You send a written brief and we come back with a fixed price before any work starts. A 50% deposit begins the work and the balance is due at launch, so there is no open ended bill at the end.",
   },
   {
-    icon: TrendingUp,
-    title: "Built for Growth",
+    icon: FlaskConical,
+    title: "Automated testing on every build",
     description:
-      "Every solution we build is designed to scale. We think beyond the immediate need and architect systems that grow alongside your business.",
+      "Quality engineering is the work this studio is built around, not a stage bolted on at the end. Automated tests ship with what we build, and we can add test coverage to software you already have.",
   },
   {
-    icon: Shield,
-    title: "Quality & Reliability",
+    icon: GitBranch,
+    title: "Deployment through CI/CD",
     description:
-      "We take pride in clean code, rigorous testing, and solutions that work flawlessly. Your business deserves technology it can depend on.",
+      "Every update goes live through a pipeline that runs the tests first. No manual uploads, no files dragged onto a server, and no change reaching your customers without being checked.",
   },
   {
-    icon: Users,
-    title: "Partnership Mindset",
+    icon: KeyRound,
+    title: "Your domains, code and accounts stay yours",
     description:
-      "We don't just deliver projects and disappear. We build lasting relationships, becoming your trusted technology partner for the long haul.",
-  },
-];
-
-const capabilities = [
-  {
-    icon: Globe,
-    title: "Web & Mobile Applications",
-    description:
-      "Custom digital products that engage your customers and streamline your operations across every device and platform.",
-  },
-  {
-    icon: Cpu,
-    title: "Systems Integration & CRM",
-    description:
-      "Connect your tools, automate your workflows, and centralise your customer data with intelligent CRM and system integration solutions.",
-  },
-  {
-    icon: BarChart3,
-    title: "Data & Analytics",
-    description:
-      "Transform raw business data into actionable insights with custom dashboards, reporting tools, and analytics platforms.",
-  },
-  {
-    icon: Workflow,
-    title: "Digital Transformation",
-    description:
-      "Modernise legacy systems, digitise manual processes, and position your business for the future with comprehensive digital transformation.",
+      "Domains, hosting and third party services are registered in your name and billed at cost. The code we write for you is yours, so you are never locked in to keep working with us.",
   },
 ];
 
@@ -79,69 +54,48 @@ export default function AboutPage() {
             <div className="max-w-[720px]">
               <span className="section-label">About Nkosi Hut</span>
               <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-tight tracking-tight text-ink">
-                Technology that moves businesses forward
+                A Johannesburg software studio built around quality
               </h1>
-              <p className="mt-6 text-[1rem] leading-relaxed text-ink-secondary">
-                Nkosi Hut is a South African technology agency on a mission to
-                help businesses harness the power of modern digital solutions.
-                From custom software and mobile applications to CRM systems and
-                full digital transformation, we build the technology that drives
-                real growth.
+              <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-secondary">
+                Nkosi Hut builds, tests and ships websites and apps for South
+                African businesses. We design the thing, write the code, write
+                the tests, and put it live through a pipeline that checks every
+                change before your customers see it.
               </p>
-              <p className="mt-4 text-[1rem] leading-relaxed text-ink-secondary">
-                We believe that every business, regardless of size, deserves
-                access to exceptional technology. That belief drives everything
-                we do, from the tools we choose to the relationships we build
-                with our clients.
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-secondary">
+                Quality engineering is built into how we work rather than added
+                at the end. That is the difference between software that looks
+                finished and software that keeps working after launch.
               </p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ---- Mission ---- */}
-      <section className="mb-[clamp(64px,9vw,104px)]">
-        <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
-          <Reveal>
-            <div className="rounded-2xl border border-line bg-surface p-[clamp(40px,6vw,72px)]">
-              <div className="max-w-[720px]">
-                <span className="section-label">Our Mission</span>
-                <p className="mt-5 text-[clamp(1.15rem,2.5vw,1.65rem)] font-medium leading-[1.65] text-ink">
-                  To empower businesses across South Africa and beyond with
-                  innovative, reliable, and scalable technology solutions that
-                  simplify operations, unlock new opportunities, and accelerate
-                  growth.
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ---- Values ---- */}
+      {/* ---- How we work ---- */}
       <section className="mb-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
             <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
-              <span className="section-label">Our Values</span>
+              <span className="section-label">How we work</span>
               <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight text-ink">
-                What we stand for
+                Four things you can hold us to
               </h2>
             </div>
           </Reveal>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            {values.map((value, i) => (
-              <Reveal key={value.title} delay={i * 0.1}>
-                <div className="group rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_10px_28px_rgba(16,32,26,0.07)]">
+            {principles.map((principle, i) => (
+              <Reveal key={principle.title} delay={i * 0.08} className="h-full">
+                <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_10px_28px_rgba(16,32,26,0.07)]">
                   <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-surface">
-                    <value.icon size={22} className="text-brand-primary" />
+                    <principle.icon size={22} className="text-brand-primary" />
                   </div>
                   <h3 className="mb-2.5 text-[1.05rem] font-semibold leading-snug text-ink">
-                    {value.title}
+                    {principle.title}
                   </h3>
                   <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
-                    {value.description}
+                    {principle.description}
                   </p>
                 </div>
               </Reveal>
@@ -150,79 +104,113 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ---- Capabilities ---- */}
+      {/* ---- What we do. The live services, nothing beyond them. ---- */}
       <section className="mb-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
             <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
-              <span className="section-label">How We Help</span>
+              <span className="section-label">What we do</span>
               <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight text-ink">
-                Complete technology for modern businesses
+                Everything we do, start to finish
               </h2>
               <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
-                Whether you need an app for your customers, an internal tool, or
-                a complete infrastructure overhaul, we have the expertise to
-                deliver.
+                We design, build, test and ship digital products, and we keep
+                them running after launch.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            {capabilities.map((cap, i) => (
-              <Reveal key={cap.title} delay={i * 0.1}>
-                <div className="group flex gap-5 rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_10px_28px_rgba(16,32,26,0.07)]">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-surface">
-                    <cap.icon size={22} className="text-brand-primary" />
-                  </div>
-                  <div>
-                    <h3 className="mb-2.5 text-[1.05rem] font-semibold leading-snug text-ink">
-                      {cap.title}
-                    </h3>
-                    <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
-                      {cap.description}
-                    </p>
-                  </div>
-                </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {servicePages.map((page, i) => (
+              <Reveal key={page.slug} delay={i * 0.06} className="h-full">
+                <Link
+                  href={`/services/${page.slug}`}
+                  className="group flex h-full flex-col rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_14px_36px_rgba(16,32,26,0.08)]"
+                >
+                  <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
+                    {page.navLabel}
+                  </h3>
+                  <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                    {page.intro.split(". ")[0]}.
+                  </p>
+                  <span className="mt-7 inline-flex items-center gap-1.5 self-start text-[0.875rem] font-semibold text-brand-primary">
+                    Learn more
+                    <ArrowRight
+                      size={14}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ---- CTA ---- */}
-      <section>
+      {/* ---- Credentials ---- */}
+      <section className="mb-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
-            <div className="rounded-3xl bg-brand-primary p-[clamp(56px,8vw,100px)] text-center">
-              <div>
-                <span className="block font-mono text-xs uppercase tracking-[0.2em] text-white/75">
-                  Start a project
-                </span>
-                <h2 className="mt-5 text-[clamp(2rem,4vw,3.25rem)] font-bold leading-tight tracking-tight text-white">
-                  Ready to transform your business
-                  <br />
-                  with technology?
-                </h2>
-                <p className="mx-auto mt-5 max-w-[44ch] text-[1rem] leading-relaxed text-white/85">
-                  Tell us where your business is headed and how we can help
-                  you get there. Every project starts with a written brief and
-                  a fixed quote.
-                </p>
-                <Link
-                  href="/contact"
-                  className="group mt-10 inline-flex items-center gap-2 rounded-lg bg-white px-8 py-3.5 text-[0.95rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
-                >
-                  Send us your brief
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </Link>
-              </div>
+            <div className="rounded-2xl border border-line bg-surface p-[clamp(32px,5vw,56px)]">
+              <span className="section-label">Credentials</span>
+
+              <dl className="mt-8 grid gap-8 sm:grid-cols-3">
+                <div>
+                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+                    Certifications
+                  </dt>
+                  {/* Driven off the credentials array, so another
+                      certification is one entry away from appearing here. */}
+                  <dd className="mt-2.5 flex flex-col gap-1.5">
+                    {credentials.map((credential) => (
+                      <span
+                        key={credential}
+                        className="text-[1rem] font-semibold leading-snug text-ink"
+                      >
+                        {credential}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+                    Registered company
+                  </dt>
+                  <dd className="mt-2.5 text-[1rem] font-semibold leading-snug text-ink">
+                    {siteConfig.legalName}
+                    <span className="mt-1 block text-[0.9375rem] font-normal text-ink-secondary">
+                      Reg. No. {siteConfig.registration}
+                    </span>
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="font-mono text-xs uppercase tracking-[0.2em] text-ink-secondary">
+                    Based in
+                  </dt>
+                  <dd className="mt-2.5 text-[1rem] font-semibold leading-snug text-ink">
+                    Johannesburg
+                    <span className="mt-1 block text-[0.9375rem] font-normal text-ink-secondary">
+                      Serving Gauteng and South Africa
+                    </span>
+                  </dd>
+                </div>
+              </dl>
             </div>
           </Reveal>
         </div>
       </section>
+
+      {/* The banner supplies its own shell, so no extra padding here. */}
+      <CtaBanner
+        eyebrow="Start a project"
+        headingLines={["Ready to build something", "that keeps working?"]}
+        body="Tell us where your business is headed and how we can help you get there. Every project starts with a written brief and a fixed quote."
+        ctaLabel="Send us your brief"
+        ctaHref="/contact"
+        className=""
+      />
 
     </div>
   );
