@@ -7,8 +7,12 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # Pinned rather than ubuntu-latest: Playwright is held at 1.49.1 because
+    # the dev machine runs macOS 12, and that version does not support the
+    # newer Ubuntu releases that ubuntu-latest moves to. Raise this together
+    # with the Playwright pin.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     steps:
       - uses: actions/checkout@v4
@@ -30,9 +34,30 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Read from the installed package rather than hardcoded, so the cache
+      # key follows the real version and a bump cannot serve stale binaries.
+      - name: Resolve Playwright version
+        id: playwright-version
+        run: |
+          echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
+
       # Only Chromium is installed: both Playwright projects use it.
-      - name: Install Playwright Chromium
+      # The browser binaries cache, but the apt packages they link against do
+      # not, so system dependencies are installed either way.
+      - name: Install Playwright Chromium and system dependencies
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Install Playwright system dependencies
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       - name: End to end tests
         run: npm run test:e2e
