@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    # One PR for all the routine bumps, so review is a single pass.
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    # Framework majors are upgrades to plan, not to merge from a bot.
+    ignore:
+      # Held at 1.49.1: it is the last line that installs Chromium on macOS
+      # 12, which is what the dev machine runs. Newer releases refuse with
+      # "Playwright does not support chromium on mac12", so an upgrade would
+      # pass CI on Ubuntu and break local test runs. All updates are ignored,
+      # not just majors, because the break landed in a minor. Remove this
+      # entry once the dev machine is on a newer macOS.
+      - dependency-name: "@playwright/test"
+      - dependency-name: next
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-and-patch:
+        update-types:
+          - minor
+          - patch
