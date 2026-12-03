@@ -1,0 +1,7 @@
+# Security contact for nkosihut.co.za, per RFC 9116.
+# Renew the Expires date before it lapses, or this file stops being valid.
+
+Contact: mailto:security@nkosihut.co.za
+Expires: 2027-11-04T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://nkosihut.co.za/.well-known/security.txt

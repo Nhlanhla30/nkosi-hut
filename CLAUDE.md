@@ -79,6 +79,14 @@ These are standing rules. Apply them to every new section, page and copy change.
   actually want back, rather than whatever the last commit happened to hold.
 - Leave all commits to the repository owner. Do not commit, amend or push.
 
+### Security contact
+
+`public/.well-known/security.txt` publishes the security contact under RFC
+9116. Its `Expires` date is currently 2027-11-04 and must be renewed before
+it lapses: once the date passes, the file is no longer valid and researchers
+are told to disregard it. Set a new date roughly a year out whenever you
+touch it.
+
 ### Forms
 
 The contact form (`/contact`) submits to Formspree. The endpoint ID is set in `src/app/contact/page.tsx` as `FORMSPREE_ENDPOINT`.
