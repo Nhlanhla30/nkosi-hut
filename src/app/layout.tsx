@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileMenuProvider } from "@/components/layout/MobileMenuProvider";
 import { WhatsappButton } from "@/components/ui/WhatsappButton";
 import { siteConfig, ORGANIZATION_ID } from "@/lib/constants";
+import { Analytics } from "@vercel/analytics/next";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -134,6 +135,8 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <WhatsappButton />
+          {/* Cookie-free, aggregated visit data. Described in /privacy. */}
+          <Analytics />
         </MobileMenuProvider>
       </body>
     </html>

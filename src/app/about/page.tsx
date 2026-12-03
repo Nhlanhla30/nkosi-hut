@@ -208,7 +208,7 @@ export default function AboutPage() {
         headingLines={["Ready to build something", "that keeps working?"]}
         body="Tell us where your business is headed and how we can help you get there. Every project starts with a written brief and a fixed quote."
         ctaLabel="Send us your brief"
-        ctaHref="/contact"
+        ctaHref="/start"
         className=""
       />
 

@@ -69,6 +69,16 @@ These are standing rules. Apply them to every new section, page and copy change.
   carries its own interior padding, so its section adds no top padding. No
   section may open or close with a large empty band.
 
+### Git safety
+
+- Never run `git checkout`, `git restore`, `git reset`, `git stash` or
+  `git clean` on files to undo changes. These discard uncommitted work that
+  is not visible in the command, and the loss is silent.
+- To experiment with a file, copy it first (`cp file file.bak`) and restore
+  from that copy. The backup holds the working state, which is what you
+  actually want back, rather than whatever the last commit happened to hold.
+- Leave all commits to the repository owner. Do not commit, amend or push.
+
 ### Forms
 
 The contact form (`/contact`) submits to Formspree. The endpoint ID is set in `src/app/contact/page.tsx` as `FORMSPREE_ENDPOINT`.

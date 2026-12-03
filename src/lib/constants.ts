@@ -21,6 +21,10 @@ export const siteConfig = {
 // schemas on the service pages reference it instead of repeating the studio.
 export const ORGANIZATION_ID = `${siteConfig.url}/#organization`;
 
+// Form delivery endpoint, shared by the contact form and the project brief
+// at /start. One constant so a Formspree change is a single edit.
+export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeelgdpb";
+
 // Prefilled text for every WhatsApp entry point.
 export const whatsappMessage =
   "Hi Nkosi Hut, I would like to discuss a project.";
@@ -233,7 +237,7 @@ export const pricing = [
       "Automated checks and CI/CD deployment",
     ],
     ctaLabel: "Start a project",
-    ctaHref: "/contact",
+    ctaHref: "/start?service=websites&package=starter-website",
   },
   {
     name: "Business website",
@@ -246,7 +250,7 @@ export const pricing = [
       "Automated checks and CI/CD deployment",
     ],
     ctaLabel: "Start a project",
-    ctaHref: "/contact",
+    ctaHref: "/start?service=websites&package=business-website",
   },
   {
     name: "Apps and systems",
@@ -257,7 +261,7 @@ export const pricing = [
       "Fixed quote once you complete our project brief",
     ],
     ctaLabel: "Request a quote",
-    ctaHref: "/contact",
+    ctaHref: "/start",
   },
 ] as const;
 

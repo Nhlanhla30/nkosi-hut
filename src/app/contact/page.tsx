@@ -1,8 +1,13 @@
 "use client";
 
 import { useState, useEffect, FormEvent } from "react";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig, whatsappLink } from "@/lib/constants";
+import {
+  siteConfig,
+  whatsappLink,
+  FORMSPREE_ENDPOINT,
+} from "@/lib/constants";
 import { servicePages } from "@/content/services";
 import {
   Send,
@@ -12,8 +17,6 @@ import {
   MapPin,
   MessageCircle,
 } from "lucide-react";
-
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeelgdpb";
 
 // The five live services plus a catch-all. Values are the labels themselves,
 // so the Formspree submission reads as plain English.
@@ -117,8 +120,18 @@ export default function ContactPage() {
               Let&apos;s talk about your project
             </h1>
             <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
-              Tell us about your business and what you need. We&apos;ll get back
-              to you within 24 hours.
+              Tell us about your business and what you need. We reply to every
+              enquiry by email or WhatsApp.
+            </p>
+            <p className="mt-4 text-[1rem] leading-relaxed text-ink-secondary">
+              Need a quote?{" "}
+              <Link
+                href="/start"
+                className="font-semibold text-brand-primary underline underline-offset-2"
+              >
+                Fill in our project brief
+              </Link>
+              .
             </p>
           </div>
         </Reveal>
@@ -134,8 +147,8 @@ export default function ContactPage() {
                   Message Sent Successfully
                 </h2>
                 <p className="mb-8 max-w-md text-[0.9375rem] leading-relaxed text-ink-secondary">
-                  Thank you for reaching out. We&apos;ll review your project
-                  details and get back to you within 24 hours.
+                  Thank you for reaching out. We reply to every enquiry by
+                  email or WhatsApp.
                 </p>
                 <button
                   onClick={() => setStatus("idle")}
@@ -398,17 +411,21 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              {/* Response time */}
+              {/* Project brief pointer */}
               <div className="rounded-2xl border border-line bg-surface p-6">
                 <p className="text-sm font-medium text-brand-primary">
-                  Average Response Time
+                  Looking for a quote?
                 </p>
-                <p className="mt-1.5 text-2xl font-bold text-ink">
-                  Under 24 hours
+                <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                  Our project brief asks the questions we need answered to put
+                  a fixed price together.
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
-                  We typically respond the same day during business hours.
-                </p>
+                <Link
+                  href="/start"
+                  className="mt-4 inline-block text-sm font-semibold text-brand-primary"
+                >
+                  Start a project brief
+                </Link>
               </div>
 
             </div>

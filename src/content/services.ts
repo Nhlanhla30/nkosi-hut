@@ -26,6 +26,13 @@ export type ServicePrice = {
   label: string;
   price: string;
   note?: string;
+  // Opens the brief at /start already set to this package. Priced tiers only:
+  // a custom-quote tier has no package and so gets no button.
+  packageId?: string;
+  // Service slug for the package link, when the package belongs to a
+  // different service than the page the tier is listed on. Defaults to the
+  // page's own slug.
+  packageService?: string;
 };
 
 export type ServicePage = {
@@ -300,6 +307,11 @@ export const servicePages: ServicePage[] = [
     pricing: [
       {
         label: "Website audit",
+        // Same product as the tier on the security review page, so it opens
+        // the same package. packageService points the link at that service,
+        // because the package does not belong to this page.
+        packageId: "website-audit",
+        packageService: "security-review",
         price: "from R2,500",
         note: "Speed, broken links, accessibility, mobile and security checks, with a written report",
       },
@@ -489,16 +501,19 @@ export const servicePages: ServicePage[] = [
     pricing: [
       {
         label: "Logo essentials",
+        packageId: "logo-essentials",
         price: "from R1,200",
         note: "1 concept, 2 revisions and all file formats",
       },
       {
         label: "Logo design",
+        packageId: "logo-design",
         price: "from R1,800",
         note: "3 concepts, 2 revisions and all file formats",
       },
       {
         label: "Brand starter pack",
+        packageId: "brand-pack",
         price: "from R3,500",
         note: "Logo, colours, fonts, business card and social assets",
       },
@@ -595,11 +610,13 @@ export const servicePages: ServicePage[] = [
     pricing: [
       {
         label: "Website audit",
+        packageId: "website-audit",
         price: "from R2,500",
         note: "Includes security checks, alongside speed, broken links, accessibility and mobile. For sites without logins or databases.",
       },
       {
         label: "App security review",
+        packageId: "app-security-review",
         price: "from R4,500",
         note: "For web apps with logins, payments or databases",
       },

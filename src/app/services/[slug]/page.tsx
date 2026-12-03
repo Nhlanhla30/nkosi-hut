@@ -158,7 +158,7 @@ export default async function ServicePage({
     .map((relatedSlug) => getServicePage(relatedSlug))
     .filter((item): item is ServicePage => Boolean(item));
 
-  const quoteHref = `/contact?service=${page.slug}`;
+  const quoteHref = `/start?service=${page.slug}`;
 
   return (
     <>
@@ -362,9 +362,22 @@ export default async function ServicePage({
                     {tier.price}
                   </p>
                   {tier.note && (
-                    <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                    <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-ink-secondary">
                       {tier.note}
                     </p>
+                  )}
+
+                  {/* Priced tiers open the brief already set to that package.
+                      aria-label names the tier, because several of these
+                      buttons share the same visible wording on one page. */}
+                  {tier.packageId && (
+                    <Link
+                      href={`/start?service=${tier.packageService ?? page.slug}&package=${tier.packageId}`}
+                      aria-label={`Request a quote for ${tier.label}`}
+                      className="mt-7 inline-flex w-full items-center justify-center rounded-lg border border-brand-primary bg-white px-6 py-3 text-[0.9375rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
+                    >
+                      Request a quote
+                    </Link>
                   )}
                 </div>
               </Reveal>

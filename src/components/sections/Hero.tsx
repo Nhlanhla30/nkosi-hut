@@ -60,7 +60,7 @@ export function Hero() {
               className="mt-10 flex flex-wrap items-center gap-3"
             >
               <Link
-                href="/contact"
+                href="/start"
                 className="group inline-flex items-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
               >
                 Plan your project

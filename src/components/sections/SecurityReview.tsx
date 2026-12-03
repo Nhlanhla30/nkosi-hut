@@ -46,7 +46,7 @@ export function SecurityReview() {
                 written report, and can fix what we find.
               </p>
               <Link
-                href="/contact?service=security-review"
+                href="/start?service=security-review"
                 className="group mt-9 inline-flex items-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
               >
                 Request a security review

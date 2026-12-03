@@ -124,8 +124,13 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-8 border-t border-white/10 pt-8 text-xs text-white/60">
-          &copy; {currentYear} {siteConfig.name}. All rights reserved.
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-8 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {currentYear} {siteConfig.name}. All rights reserved.
+          </p>
+          <Link href="/privacy" className="transition-colors hover:text-brand-lime">
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>
