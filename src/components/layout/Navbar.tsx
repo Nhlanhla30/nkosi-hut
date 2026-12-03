@@ -31,8 +31,9 @@ export function Navbar() {
   const isActive = (href: string) => !href.includes("#") && pathname === href;
 
   // All navLinks start with "/" so Next.js Link handles them all correctly:
-  // "/" "/about" "/contact" navigate to those pages;
-  // "/#services" "/#process" navigate to the homepage then let the browser scroll to the hash.
+  // "/" and "/about" navigate to those pages; "/#services", "/#work" and
+  // "/#pricing" navigate to the homepage then let the browser scroll to the
+  // hash, including when the visitor is on /about or /contact.
   const desktopLinkClass = (href: string) =>
     cn(
       "text-[0.8125rem] font-light tracking-[0.05em] transition-colors duration-500",
@@ -66,7 +67,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-10 md:flex">
+        <ul className="hidden items-center gap-7 md:flex lg:gap-10">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className={desktopLinkClass(link.href)}>

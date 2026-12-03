@@ -29,10 +29,15 @@ export function whatsappLink(message: string = whatsappMessage): string {
   )}`;
 }
 
+// Every href starts with "/" so next/link routes to the homepage first and
+// then lets the browser scroll to the hash, which is what makes the anchor
+// links work from /about and /contact as well as from the homepage itself.
+// The process section stays on the page and in the footer, just not here.
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/#services" },
-  { label: "Process", href: "/#process" },
+  { label: "Work", href: "/#work" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/about" },
 ] as const;
 
