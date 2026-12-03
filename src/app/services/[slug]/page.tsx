@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { DeliveryRail } from "@/components/sections/DeliveryRail";
 import {
   getServicePage,
   servicePages,
@@ -218,7 +219,7 @@ export default async function ServicePage({
       </section>
 
       {/* ---- How we deliver it ---- */}
-      <section className="py-[clamp(64px,9vw,104px)]">
+      <section id="delivery" className="py-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
             <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
@@ -229,29 +230,15 @@ export default async function ServicePage({
             </div>
           </Reveal>
 
-          <div className="border-t border-line">
-            <div className="grid sm:grid-cols-2 lg:grid-cols-5">
-              {page.stages.map((stage, i) => (
-                <Reveal
-                  key={stage.number}
-                  delay={i * 0.08}
-                  className={`h-full ${stageBorders[i]}`}
-                >
-                  <div className="group h-full px-8 pt-10 pb-12 transition-colors duration-300 hover:bg-surface lg:px-6">
-                    <div className="mb-7 font-mono text-[clamp(2.25rem,3.5vw,3rem)] font-bold leading-none text-muted transition-colors duration-300 group-hover:text-brand-primary">
-                      {stage.number}
-                    </div>
-                    <h3 className="mb-3 text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
-                      {stage.title}
-                    </h3>
-                    <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
-                      {stage.line}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
+          <Reveal>
+            <DeliveryRail
+              stages={page.stages.map((stage) => ({
+                title: stage.title,
+                description: stage.line,
+              }))}
+            />
+          </Reveal>
+
         </div>
       </section>
 
@@ -490,14 +477,3 @@ function pricingGridClass(count: number): string {
   }
   return "md:grid-cols-2 lg:grid-cols-3";
 }
-
-// Matches the homepage ship section: bottom rules separate rows at mobile and
-// sm, a right rule separates columns in the single lg row, and stage 05 spans
-// both sm columns so that layout never ends on a half-empty row.
-const stageBorders = [
-  "border-b border-line sm:border-r lg:border-b-0",
-  "border-b border-line lg:border-b-0 lg:border-r",
-  "border-b border-line sm:border-r lg:border-b-0",
-  "border-b border-line lg:border-b-0 lg:border-r",
-  "sm:col-span-2 lg:col-span-1",
-];
