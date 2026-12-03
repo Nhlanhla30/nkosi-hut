@@ -20,12 +20,14 @@ export function Button({
 }: ButtonProps) {
   const ArrowIcon = arrow === "down" ? ArrowDown : ArrowRight;
 
+  // Primary: white on #176331 is 7.33:1. Secondary: a full-strength brand
+  // border keeps the control boundary visible on white without a tinted fill.
   const styles = cn(
-    "group inline-flex items-center gap-2 rounded-lg font-display text-[0.95rem] font-semibold transition-all duration-300",
+    "group inline-flex items-center gap-2 rounded-lg font-display text-[0.95rem] font-semibold transition-colors duration-200",
     variant === "primary" &&
-      "bg-brand-accent px-8 py-3.5 text-surface-dark hover:-translate-y-0.5 hover:bg-brand-accent-light hover:shadow-[0_8px_30px_rgba(138,190,83,0.25)]",
+      "bg-brand-primary px-8 py-3.5 text-white hover:bg-brand-primary-dark",
     variant === "secondary" &&
-      "border border-border-hover bg-transparent px-8 py-3.5 text-text-primary hover:border-brand-accent hover:bg-brand-accent/[0.08]",
+      "border border-brand-primary bg-white px-8 py-3.5 text-brand-primary hover:bg-surface",
     className
   );
 

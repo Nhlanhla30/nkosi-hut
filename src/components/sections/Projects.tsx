@@ -6,12 +6,12 @@ import { projects } from "@/lib/constants";
 
 function DesktopFrame({ children }: { children: React.ReactNode }) {
   return (
-    <div className="group overflow-hidden rounded-xl border border-border/60 bg-surface-dark-2 shadow-[0_20px_60px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-1 hover:border-border-hover hover:shadow-[0_32px_80px_rgba(0,0,0,0.6)]">
-      <div className="flex items-center gap-1.5 border-b border-border/40 bg-surface-dark-3 px-4 py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-text-muted/30" />
-        <span className="h-2.5 w-2.5 rounded-full bg-text-muted/30" />
-        <span className="h-2.5 w-2.5 rounded-full bg-text-muted/30" />
-        <span className="ml-3 h-4 max-w-[180px] flex-1 rounded-full bg-text-muted/10" />
+    <div className="group overflow-hidden rounded-xl border border-line bg-white shadow-[0_10px_30px_rgba(16,32,26,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_20px_48px_rgba(16,32,26,0.12)]">
+      <div className="flex items-center gap-1.5 border-b border-line bg-surface px-4 py-3">
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+        <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+        <span className="ml-3 h-4 max-w-[180px] flex-1 rounded-full bg-line" />
       </div>
       {children}
     </div>
@@ -20,7 +20,7 @@ function DesktopFrame({ children }: { children: React.ReactNode }) {
 
 function AppFrame({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-border/60 bg-surface-dark-2 shadow-[0_16px_48px_rgba(0,0,0,0.5)] transition-all duration-500 hover:-translate-y-2 hover:border-border-hover hover:shadow-[0_24px_64px_rgba(0,0,0,0.6)]">
+    <div className="group overflow-hidden rounded-2xl border border-line bg-white shadow-[0_10px_30px_rgba(16,32,26,0.08)] transition-all duration-300 hover:-translate-y-2 hover:border-line-strong hover:shadow-[0_18px_44px_rgba(16,32,26,0.12)]">
       <div className="relative aspect-[3/4] w-full">
         <Image
           src={src}
@@ -47,16 +47,16 @@ function ProjectMeta({
 }) {
   return (
     <div className="flex flex-col justify-center">
-      <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-text-muted">
+      <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-ink-secondary">
         {number}
       </span>
-      <span className="mt-4 inline-block self-start rounded-full border border-brand-accent/25 bg-brand-accent/[0.07] px-3.5 py-1 font-mono text-[0.68rem] uppercase tracking-widest text-brand-accent">
+      <span className="mt-4 inline-block self-start rounded-full border border-line bg-surface px-3.5 py-1 font-mono text-[0.68rem] uppercase tracking-widest text-brand-primary">
         {role}
       </span>
-      <h3 className="mt-5 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight">
+      <h3 className="mt-5 text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-tight text-ink">
         {title}
       </h3>
-      <p className="mt-4 max-w-[42ch] text-[0.9375rem] leading-relaxed text-text-secondary">
+      <p className="mt-4 max-w-[42ch] text-[0.9375rem] leading-relaxed text-ink-secondary">
         {description}
       </p>
     </div>
@@ -67,24 +67,23 @@ export function Projects() {
   const [p1, p2, p3] = projects;
 
   return (
-    <section id="work" className="py-[clamp(80px,12vw,160px)]">
+    <section id="work" className="py-[clamp(64px,9vw,104px)]">
       <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
 
         <Reveal>
-          <div className="mb-[clamp(56px,8vw,100px)] max-w-[640px]">
+          <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
             <span className="section-label">Selected Work</span>
-            <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight">
-              Projects we&apos;re{" "}
-              <span className="gradient-text">proud of</span>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight text-ink">
+              Projects we&apos;re proud of
             </h2>
-            <p className="mt-5 text-[1rem] leading-relaxed text-text-secondary">
+            <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
               From concept to production. A selection of digital products built
               for real businesses.
             </p>
           </div>
         </Reveal>
 
-        <div className="flex flex-col gap-[clamp(72px,10vw,128px)]">
+        <div className="flex flex-col gap-[clamp(64px,9vw,104px)]">
 
           {/* 01 Stencil - text left, desktop visual right */}
           <div className="grid items-center gap-y-12 gap-x-16 lg:grid-cols-[5fr_7fr]">
@@ -109,7 +108,7 @@ export function Projects() {
                     />
                   </div>
                 </DesktopFrame>
-                <div className="absolute -bottom-5 right-5 z-10 w-[38%] overflow-hidden rounded-lg border border-border/50 bg-surface-dark-2 shadow-[0_8px_32px_rgba(0,0,0,0.7)]">
+                <div className="absolute -bottom-5 right-5 z-10 w-[38%] overflow-hidden rounded-lg border border-line bg-white shadow-[0_8px_24px_rgba(16,32,26,0.14)]">
                   <div className="relative aspect-video w-full">
                     <Image
                       src="/images/projects/stencil-2.png"

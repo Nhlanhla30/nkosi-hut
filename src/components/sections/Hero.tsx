@@ -1,96 +1,113 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
-import { Sparkles } from "lucide-react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BadgeCheck, FlaskConical, GitBranch } from "lucide-react";
 import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
-import { HeroBackground } from "@/components/sections/HeroBackground";
+
+const proofPoints = [
+  { icon: FlaskConical, label: "Automated tests on every build" },
+  { icon: GitBranch, label: "Deployed through CI/CD pipelines" },
+  { icon: BadgeCheck, label: "Registered South African company" },
+];
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-screen items-center pt-28">
-      <HeroBackground />
+    <section className="pt-32 pb-[clamp(48px,6vw,80px)] lg:pt-40">
+      <div className="mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,80px)]">
+        <div className="grid grid-cols-1 items-center gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-x-16">
 
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-[clamp(20px,5vw,80px)]">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-24">
+          {/* -- Left: copy -- */}
+          <div className="max-w-[620px]">
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease }}
+              className="section-label"
+            >
+              Software studio in Johannesburg
+            </motion.span>
 
-          {/* -- Left: text content -- */}
-          <div className="max-w-[600px]">
-
-            {/* Heading -- single confident white */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="text-[clamp(2.75rem,6vw,5rem)] font-bold leading-[1.05] tracking-tight text-text-primary"
+              transition={{ duration: 0.7, delay: 0.12, ease }}
+              className="mt-6 text-[clamp(2.5rem,5.4vw,4.25rem)] font-bold leading-[1.06] tracking-tight text-ink"
             >
-              We build the
-              <br />
-              digital backbone
-              <br />
-              of your business.
+              Software built{" "}
+              <span className="text-brand-primary">properly</span>, from first
+              line to launch.
             </motion.h1>
 
-            {/* Subheading */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 max-w-[500px] text-[clamp(1rem,1.4vw,1.15rem)] leading-[1.75] text-text-secondary"
+              transition={{ duration: 0.7, delay: 0.24, ease }}
+              className="mt-7 max-w-[560px] text-[clamp(1rem,1.3vw,1.125rem)] leading-[1.7] text-ink-secondary"
             >
-              Nkosi Hut is a South African tech agency delivering modern websites,
-              mobile applications, and cloud solutions that drive real business
-              growth. We handle everything from concept to deployment.
+              Nkosi Hut designs, builds, tests and deploys websites, web apps
+              and mobile apps for South African businesses. Automated testing
+              and CI/CD pipelines come standard on every project, not as an
+              extra.
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-12 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.7, delay: 0.36, ease }}
+              className="mt-10 flex flex-wrap items-center gap-3"
             >
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg bg-brand-accent px-8 py-3.5 text-[0.95rem] font-semibold text-surface-dark transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent-light hover:shadow-[0_8px_28px_rgba(138,190,83,0.3)]"
+                className="group inline-flex items-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
               >
-                Start Your Project
+                Plan your project
                 <ArrowRight
-                  size={15}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
+                  size={16}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
                 />
               </Link>
-              <Button href="#services" variant="secondary" arrow="down">
-                Explore Services
-              </Button>
+              <Link
+                href="/#work"
+                className="inline-flex items-center gap-2 rounded-lg border border-brand-primary bg-white px-7 py-3.5 text-[0.95rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
+              >
+                See our work
+              </Link>
             </motion.div>
 
-            {/* Capability statement -- quiet accent below CTAs */}
-            <motion.div
+            {/* Proof row */}
+            <motion.ul
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-              className="mt-24 opacity-60"
+              transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
+              className="mt-12 flex flex-col gap-3 border-t border-line pt-7 sm:flex-row sm:flex-wrap sm:gap-x-8 sm:gap-y-3"
             >
-              <div className="flex items-center gap-2">
-                <Sparkles size={11} className="shrink-0 text-brand-accent" />
-                <p className="text-xs text-text-muted">
-                  From the first line of code to final deployment, we handle every step.
-                </p>
-              </div>
-            </motion.div>
+              {proofPoints.map((point) => (
+                <li
+                  key={point.label}
+                  className="flex items-center gap-2.5 text-[0.875rem] text-ink-secondary"
+                >
+                  <point.icon
+                    size={16}
+                    className="shrink-0 text-brand-primary"
+                    aria-hidden="true"
+                  />
+                  {point.label}
+                </li>
+              ))}
+            </motion.ul>
           </div>
 
-          {/* -- Right: animated logo (desktop only) -- */}
+          {/* -- Right: the mark drawing itself into a delivery pipeline -- */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden lg:block"
+            transition={{ duration: 1, delay: 0.2, ease }}
+            className="order-last flex justify-center lg:justify-end"
           >
-            <AnimatedLogo size={300} />
+            <AnimatedLogo className="w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[420px]" />
           </motion.div>
 
         </div>

@@ -2,13 +2,14 @@
 
 import { useState, FormEvent } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { siteConfig } from "@/lib/constants";
+import { siteConfig, whatsappLink } from "@/lib/constants";
 import {
   Send,
   CheckCircle,
   AlertCircle,
   Mail,
   MapPin,
+  MessageCircle,
 } from "lucide-react";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeelgdpb";
@@ -24,9 +25,11 @@ const serviceOptions = [
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-// Shared class string for all text inputs and the textarea
+// Shared class string for all text inputs and the textarea.
+// border-line-field (#7b887f) rather than the lighter page hairline so the
+// control boundary clears WCAG 1.4.11 at 3.70:1 on white.
 const inputClass =
-  "w-full rounded-lg border border-border bg-surface-dark-2 px-4 py-3.5 text-sm text-text-primary placeholder-text-muted outline-none transition-all focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/25";
+  "w-full rounded-lg border border-line-field bg-white px-4 py-3.5 text-sm text-ink placeholder-ink-secondary outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25";
 
 export default function ContactPage() {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -80,17 +83,17 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="min-h-screen pt-32 pb-[clamp(80px,12vw,160px)]">
+    <section className="min-h-screen pt-32 pb-[clamp(64px,9vw,96px)]">
       <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
 
         {/* ---- Header ---- */}
         <Reveal>
-          <div className="mb-[clamp(48px,7vw,80px)] max-w-[600px]">
+          <div className="mb-[clamp(40px,5vw,64px)] max-w-[600px]">
             <span className="section-label">Get in Touch</span>
-            <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-tight tracking-tight">
+            <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-tight tracking-tight text-ink">
               Let&apos;s talk about your project
             </h1>
-            <p className="mt-5 text-[1rem] leading-relaxed text-text-secondary">
+            <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
               Tell us about your business and what you need. We&apos;ll get back
               to you within 24 hours.
             </p>
@@ -102,18 +105,18 @@ export default function ContactPage() {
           {/* ---- Form ---- */}
           <Reveal>
             {status === "success" ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-brand-accent/30 bg-brand-accent/[0.05] px-8 py-20 text-center">
-                <CheckCircle size={48} className="mb-4 text-brand-accent" />
-                <h2 className="mb-2 text-2xl font-bold">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface px-8 py-20 text-center">
+                <CheckCircle size={48} className="mb-4 text-brand-primary" />
+                <h2 className="mb-2 text-2xl font-bold text-ink">
                   Message Sent Successfully
                 </h2>
-                <p className="mb-8 max-w-md text-[0.9375rem] leading-relaxed text-text-secondary">
+                <p className="mb-8 max-w-md text-[0.9375rem] leading-relaxed text-ink-secondary">
                   Thank you for reaching out. We&apos;ll review your project
                   details and get back to you within 24 hours.
                 </p>
                 <button
                   onClick={() => setStatus("idle")}
-                  className="rounded-lg border border-border-hover px-6 py-2.5 text-sm font-medium text-text-primary transition-all hover:border-brand-accent hover:bg-brand-accent/[0.08]"
+                  className="rounded-lg border border-brand-primary bg-white px-6 py-2.5 text-sm font-medium text-brand-primary transition-colors hover:bg-surface"
                 >
                   Send Another Message
                 </button>
@@ -126,9 +129,9 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="name"
-                      className="mb-2.5 block text-sm font-medium text-text-secondary"
+                      className="mb-2.5 block text-sm font-medium text-ink"
                     >
-                      Full Name <span className="text-brand-accent">*</span>
+                      Full Name <span className="text-brand-primary">*</span>
                     </label>
                     <input
                       type="text"
@@ -144,10 +147,10 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="mb-2.5 block text-sm font-medium text-text-secondary"
+                      className="mb-2.5 block text-sm font-medium text-ink"
                     >
                       Email Address{" "}
-                      <span className="text-brand-accent">*</span>
+                      <span className="text-brand-primary">*</span>
                     </label>
                     <input
                       type="email"
@@ -167,7 +170,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="mb-2.5 block text-sm font-medium text-text-secondary"
+                      className="mb-2.5 block text-sm font-medium text-ink"
                     >
                       Phone Number
                     </label>
@@ -184,7 +187,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="company"
-                      className="mb-2.5 block text-sm font-medium text-text-secondary"
+                      className="mb-2.5 block text-sm font-medium text-ink"
                     >
                       Company / Business Name
                     </label>
@@ -204,10 +207,10 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="service"
-                    className="mb-2.5 block text-sm font-medium text-text-secondary"
+                    className="mb-2.5 block text-sm font-medium text-ink"
                   >
                     Service You&apos;re Interested In{" "}
-                    <span className="text-brand-accent">*</span>
+                    <span className="text-brand-primary">*</span>
                   </label>
                   {/* Wrapper provides the custom dropdown arrow */}
                   <div className="relative">
@@ -217,7 +220,7 @@ export default function ContactPage() {
                       required
                       value={formData.service}
                       onChange={handleChange}
-                      className="w-full appearance-none rounded-lg border border-border bg-surface-dark-2 py-3.5 pl-4 pr-10 text-sm text-text-primary outline-none transition-all focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/25"
+                      className="w-full appearance-none rounded-lg border border-line-field bg-white py-3.5 pl-4 pr-10 text-sm text-ink outline-none transition-colors focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/25"
                     >
                       <option value="" disabled>
                         Select a service...
@@ -229,7 +232,7 @@ export default function ContactPage() {
                       ))}
                     </select>
                     {/* Custom chevron */}
-                    <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-text-muted">
+                    <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-secondary">
                       <svg
                         width="10"
                         height="6"
@@ -253,10 +256,10 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="mb-2.5 block text-sm font-medium text-text-secondary"
+                    className="mb-2.5 block text-sm font-medium text-ink"
                   >
                     Project Description{" "}
-                    <span className="text-brand-accent">*</span>
+                    <span className="text-brand-primary">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -272,7 +275,7 @@ export default function ContactPage() {
 
                 {/* Error banner */}
                 {status === "error" && (
-                  <div className="flex items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/[0.05] px-4 py-3 text-sm text-red-400">
+                  <div className="flex items-center gap-2 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     <AlertCircle size={16} />
                     Something went wrong. Please try again or email us directly.
                   </div>
@@ -282,7 +285,7 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-brand-accent px-8 py-3.5 text-[0.95rem] font-semibold text-surface-dark transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent-light hover:shadow-[0_8px_28px_rgba(138,190,83,0.3)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-brand-primary px-8 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {status === "submitting" ? (
                     <>
@@ -326,26 +329,46 @@ export default function ContactPage() {
             <div className="space-y-5">
 
               {/* Email */}
-              <div className="rounded-2xl border border-border bg-surface-dark-2 p-6 transition-all duration-300 hover:border-border-hover">
-                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-accent/10">
-                  <Mail size={18} className="text-brand-accent" />
+              <div className="rounded-2xl border border-line bg-white p-6 transition-colors duration-200 hover:border-line-strong">
+                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
+                  <Mail size={18} className="text-brand-primary" />
                 </div>
-                <h3 className="mb-1.5 text-sm font-semibold">Email Us</h3>
+                <h3 className="mb-1.5 text-sm font-semibold text-ink">Email Us</h3>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="text-sm text-text-secondary transition-colors hover:text-brand-accent"
+                  className="text-sm text-ink-secondary transition-colors hover:text-brand-primary"
                 >
                   {siteConfig.email}
                 </a>
               </div>
 
-              {/* Location */}
-              <div className="rounded-2xl border border-border bg-surface-dark-2 p-6 transition-all duration-300 hover:border-border-hover">
-                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-accent/10">
-                  <MapPin size={18} className="text-brand-accent" />
+              {/* WhatsApp. Hidden when no number is configured. */}
+              {siteConfig.whatsappNumber && (
+                <div className="rounded-2xl border border-line bg-white p-6 transition-colors duration-200 hover:border-line-strong">
+                  <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
+                    <MessageCircle size={18} className="text-brand-primary" />
+                  </div>
+                  <h3 className="mb-1.5 text-sm font-semibold text-ink">
+                    WhatsApp
+                  </h3>
+                  <a
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-ink-secondary transition-colors hover:text-brand-primary"
+                  >
+                    {siteConfig.whatsappDisplay}
+                  </a>
                 </div>
-                <h3 className="mb-1.5 text-sm font-semibold">Location</h3>
-                <p className="text-sm leading-relaxed text-text-secondary">
+              )}
+
+              {/* Location */}
+              <div className="rounded-2xl border border-line bg-white p-6 transition-colors duration-200 hover:border-line-strong">
+                <div className="mb-3.5 flex h-10 w-10 items-center justify-center rounded-lg bg-surface">
+                  <MapPin size={18} className="text-brand-primary" />
+                </div>
+                <h3 className="mb-1.5 text-sm font-semibold text-ink">Location</h3>
+                <p className="text-sm leading-relaxed text-ink-secondary">
                   Johannesburg, Gauteng
                   <br />
                   South Africa
@@ -353,14 +376,14 @@ export default function ContactPage() {
               </div>
 
               {/* Response time */}
-              <div className="rounded-2xl border border-brand-accent/20 bg-brand-accent/[0.04] p-6">
-                <p className="text-sm font-medium text-brand-accent">
+              <div className="rounded-2xl border border-line bg-surface p-6">
+                <p className="text-sm font-medium text-brand-primary">
                   Average Response Time
                 </p>
-                <p className="mt-1.5 text-2xl font-bold text-text-primary">
+                <p className="mt-1.5 text-2xl font-bold text-ink">
                   Under 24 hours
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-text-muted">
+                <p className="mt-1 text-xs leading-relaxed text-ink-secondary">
                   We typically respond the same day during business hours.
                 </p>
               </div>

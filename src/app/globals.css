@@ -13,106 +13,24 @@
   }
 
   body {
-    @apply bg-surface-dark text-text-primary;
+    @apply bg-bg text-ink;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(138, 190, 83, 0.3);
-    color: #f0f5f2;
+    background: rgba(138, 190, 83, 0.35);
+    color: #10201a;
   }
 }
 
 /* ========================================
-   CUSTOM UTILITIES
+   COMPONENT STYLES
    ======================================== */
-@layer utilities {
-  .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #a0d06a, #8abe53, #1e7d3e);
-  }
-
-  .bg-grid {
-    background-image: linear-gradient(
-        rgba(138, 190, 83, 0.03) 1px,
-        transparent 1px
-      ),
-      linear-gradient(90deg, rgba(138, 190, 83, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-}
-
-/* ========================================
-   HERO ANIMATIONS
-   ======================================== */
-
-/* Circuit line pulses travel along grid lines */
-@keyframes circuitTravelH {
-  from {
-    transform: translateX(-200px);
-  }
-  to {
-    transform: translateX(calc(100vw + 200px));
-  }
-}
-
-@keyframes circuitTravelV {
-  from {
-    transform: translateY(-200px);
-  }
-  to {
-    transform: translateY(calc(100vh + 200px));
-  }
-}
-
-/* Aurora blobs drift slowly in alternate directions */
-@keyframes auroraFloat1 {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-55px, 45px) scale(1.12);
-  }
-}
-
-@keyframes auroraFloat2 {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(65px, -55px) scale(1.08);
-  }
-}
-
-@keyframes auroraFloat3 {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-35px, 55px) scale(0.9);
-  }
-}
-
-/* Animated logo outer glow breathes in and out */
-@keyframes logoGlow {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-/* Honor reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+@layer components {
+  /* Small-caps section label. No decorative rule or dash in front of it:
+     the text starts flush with the heading below. Brand primary is 7.33:1. */
+  .section-label {
+    @apply block font-mono text-xs uppercase tracking-[0.2em] text-brand-primary;
   }
 }
 
@@ -140,11 +58,12 @@
   animation-play-state: paused;
 }
 
-/* ========================================
-   COMPONENT STYLES
-   ======================================== */
-@layer components {
-  .section-label {
-    @apply flex items-center font-mono text-xs uppercase tracking-[0.2em] text-brand-accent;
+/* Honor reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

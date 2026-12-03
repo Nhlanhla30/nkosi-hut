@@ -3,6 +3,8 @@ import { Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MobileMenuProvider } from "@/components/layout/MobileMenuProvider";
+import { WhatsappButton } from "@/components/ui/WhatsappButton";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -16,25 +18,27 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteDescription =
+  "Johannesburg software studio building websites, web apps and mobile apps for South African businesses, with automated testing and CI/CD on every build.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://nkosihut.co.za"),
   title: {
-    default: "Nkosi Hut | Digital Solutions & Web Development Agency - South Africa",
+    default: "Nkosi Hut | Web, App and Software Development in Johannesburg",
     template: "%s | Nkosi Hut",
   },
-  description:
-    "Nkosi Hut is a South African tech agency specializing in website development, mobile applications, UI/UX design, and cloud solutions. Let's build your digital future.",
+  description: siteDescription,
   keywords: [
-    "web development",
-    "mobile apps",
-    "UI/UX design",
-    "cloud solutions",
-    "South Africa",
-    "tech agency",
-    "Nkosi Hut",
     "software development",
-    "digital solutions",
+    "web development",
+    "mobile app development",
+    "test automation",
+    "QA engineering",
+    "CI/CD",
+    "DevOps",
     "Johannesburg",
+    "South Africa",
+    "Nkosi Hut",
   ],
   authors: [{ name: "Nkosi Hut" }],
   creator: "Nkosi Hut",
@@ -43,23 +47,21 @@ export const metadata: Metadata = {
     locale: "en_ZA",
     url: "https://nkosihut.co.za",
     siteName: "Nkosi Hut",
-    title: "Nkosi Hut | Digital Solutions & Web Development Agency",
-    description:
-      "South African tech agency specializing in websites, mobile apps, UI/UX design, and cloud solutions.",
+    title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
+    description: siteDescription,
     images: [
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Nkosi Hut - Digital Solutions Agency",
+        alt: "Nkosi Hut software studio in Johannesburg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nkosi Hut | Digital Solutions & Web Development Agency",
-    description:
-      "South African tech agency specializing in websites, mobile apps, UI/UX design, and cloud solutions.",
+    title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
+    description: siteDescription,
     images: ["/images/og-image.png"],
   },
   robots: {
@@ -85,10 +87,11 @@ const jsonLd = {
   name: "Nkosi Hut",
   url: "https://nkosihut.co.za",
   logo: "https://nkosihut.co.za/images/logo-color.svg",
-  description:
-    "South African tech agency specializing in website development, mobile applications, UI/UX design, and cloud solutions.",
+  description: siteDescription,
   address: {
     "@type": "PostalAddress",
+    addressLocality: "Johannesburg",
+    addressRegion: "Gauteng",
     addressCountry: "ZA",
   },
   contactPoint: {
@@ -112,14 +115,12 @@ export default function RootLayout({
         />
       </head>
       <body className="font-display">
-        {/* Background Effects */}
-        <div className="bg-grid fixed inset-0 z-0 pointer-events-none" />
-        <div className="fixed -top-[200px] -right-[200px] z-0 h-[600px] w-[600px] rounded-full bg-brand-primary opacity-15 blur-[120px] pointer-events-none" />
-        <div className="fixed -bottom-[200px] -left-[200px] z-0 h-[600px] w-[600px] rounded-full bg-brand-accent-dark opacity-[0.08] blur-[120px] pointer-events-none" />
-
-        <Navbar />
-        <main className="relative z-[1]">{children}</main>
-        <Footer />
+        <MobileMenuProvider>
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+          <WhatsappButton />
+        </MobileMenuProvider>
       </body>
     </html>
   );

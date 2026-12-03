@@ -1,15 +1,33 @@
 export const siteConfig = {
   name: "Nkosi Hut",
+  legalName: "Nkosi Hut (Pty) Ltd",
+  registration: "2023/656746/07",
   url: "https://nkosihut.co.za",
   email: "nhlanhla@nkosihut.co.za",
   description:
-    "South African tech agency specializing in website development, mobile applications, UI/UX design, and cloud solutions.",
+    "Johannesburg software studio building websites, web apps and mobile apps for South African businesses, with automated testing and CI/CD on every build.",
+  // Digits only, international format, no plus and no spaces: this is the
+  // shape wa.me expects. Leave it empty to drop WhatsApp from the whole site.
+  whatsappNumber: "27659906572",
+  // Local format, for display to South African visitors.
+  whatsappDisplay: "065 990 6572",
   links: {
     github: "https://github.com/Nhlanhla30",
-    linkedin: "#",
-    twitter: "#",
+    linkedin: "https://www.linkedin.com/in/nhlanhla-nkosi-21400b188",
   },
 };
+
+// Prefilled text for every WhatsApp entry point.
+export const whatsappMessage =
+  "Hi Nkosi Hut, I would like to discuss a project.";
+
+// Builds a wa.me deep link with the message URL-encoded. Callers that can
+// render nothing should check siteConfig.whatsappNumber first.
+export function whatsappLink(message: string = whatsappMessage): string {
+  return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
+}
 
 export const navLinks = [
   { label: "Home", href: "/" },
@@ -18,65 +36,76 @@ export const navLinks = [
   { label: "About", href: "/about" },
 ] as const;
 
+// number drives the circuit graphic lookup in Services.tsx. Cards are not
+// linked anywhere yet; dedicated service pages land in a later pass.
 export const services = [
   {
     number: "01",
-    title: "Website Development",
+    title: "Websites and web apps",
     description:
-      "Fast, responsive websites built with modern frameworks. From landing pages to complex web applications, all optimized for speed, SEO, and conversion.",
-    tags: ["Next.js", "React", "E-Commerce", "CMS"],
-    icon: "code" as const,
+      "Business websites, booking platforms and internal systems built on modern frameworks. Fast on phones, set up for Google, and easy for you to update.",
+    tags: ["Next.js", "React", "CMS", "Payments"],
   },
   {
     number: "02",
-    title: "Mobile App Development",
+    title: "Mobile apps",
     description:
-      "Mobile applications for iOS and Android, built to feel truly native. We create intuitive, fast apps that users love and businesses depend on.",
-    tags: ["React Native", "Flutter", "iOS", "Android"],
-    icon: "smartphone" as const,
+      "iOS and Android apps from a single codebase, taken from first prototype all the way to App Store and Play Store release.",
+    tags: ["React Native", "Expo", "Firebase", "App Stores"],
   },
   {
     number: "03",
-    title: "UI/UX Design",
+    title: "Testing and QA",
     description:
-      "Design centred on real users, built to convert. We research, wireframe, prototype, and deliver polished interfaces that delight users and meet business objectives.",
-    tags: ["Figma", "Prototyping", "User Research", "Design Systems"],
-    icon: "pen-tool" as const,
+      "Automated tests that catch problems before your customers do. We test everything we build, and we can add test coverage to software you already have.",
+    tags: ["Playwright", "Test automation", "Regression", "ISTQB"],
   },
   {
     number: "04",
-    title: "Cloud & DevOps Solutions",
+    title: "DevOps and cloud",
     description:
-      "Scalable cloud architecture, CI/CD pipelines, and infrastructure automation. We ensure your applications run reliably, securely, and on budget.",
-    tags: ["AWS", "Azure", "Docker", "CI/CD"],
-    icon: "cloud" as const,
+      "CI/CD pipelines, cloud hosting and monitoring, so every update ships safely and your site stays online.",
+    tags: ["GitHub Actions", "AWS", "Terraform", "Docker"],
+  },
+  {
+    number: "05",
+    title: "Design",
+    description:
+      "Logos, brand identities and interfaces that make your business look as good as it works.",
+    tags: ["Figma", "Logos", "UI design", "Branding"],
   },
 ] as const;
 
 export const processSteps = [
   {
     number: "01",
-    title: "Discovery",
+    title: "Plan",
     description:
-      "We learn about your business, goals, and audience to build a strategic foundation for the project.",
+      "We agree scope, features and a fixed price before any code is written.",
   },
   {
     number: "02",
-    title: "Design",
+    title: "Build",
     description:
-      "Wireframes and detailed mockups are crafted, then refined with your feedback until every detail is right.",
+      "Design and development in short cycles, with a preview link you can check at every stage.",
   },
   {
     number: "03",
-    title: "Develop",
+    title: "Test",
     description:
-      "Clean, tested code brings the design to life with performance, accessibility, and SEO baked in.",
+      "Automated tests run on every change, so bugs are caught before launch, not after.",
   },
   {
     number: "04",
-    title: "Deploy & Support",
+    title: "Deploy",
     description:
-      "We launch, monitor, and continuously improve your product, with ongoing support and maintenance included.",
+      "Every update goes live through a CI/CD pipeline. No manual uploads, no surprises.",
+  },
+  {
+    number: "05",
+    title: "Monitor",
+    description:
+      "Uptime monitoring and an optional care plan keep your site fast, secure and online.",
   },
 ] as const;
 
@@ -104,33 +133,16 @@ export const projects = [
   },
 ] as const;
 
-export const whyUsReasons = [
-  {
-    title: "Modern Tech Stack",
-    description:
-      "We use proven tools and frameworks to ensure your product is fast, scalable, and built for the future.",
-    icon: "zap" as const,
-  },
-  {
-    title: "Results Focused",
-    description:
-      "Every line of code and every pixel serves a purpose, driving conversions, engagement, and business growth.",
-    icon: "target" as const,
-  },
-  {
-    title: "Transparent Process",
-    description:
-      "Regular updates, clear communication, and no surprises. You're always in the loop on progress and decisions.",
-    icon: "handshake" as const,
-  },
-] as const;
-
 // Append new clients here; the marquee derives its track length automatically.
+// darkBadge marks a logo drawn for dark backgrounds: the marquee puts it on a
+// solid ink card instead of bare white. Omit it for logos that read on white.
 export const clients = [
   {
     name: "LJ Trading & Projects",
     logoSrc: "/images/clients/lj-trading-logo.png",
     alt: "LJ Trading and Projects logo",
+    // Wordmark is white with a thin outline, invisible on the white page.
+    darkBadge: true,
   },
   {
     name: "FJS Holding",
@@ -143,3 +155,82 @@ export const clients = [
     alt: "ReaLogix logo",
   },
 ] as const;
+
+// Tooling shown in the quiet footer row. Plain text labels, no logos.
+export const tools = [
+  "AWS",
+  "Terraform",
+  "Docker",
+  "GitHub Actions",
+  "Vercel",
+  "Playwright",
+] as const;
+
+// Credentials rendered as a single footer line. Add new entries here.
+export const credentials = ["ISTQB Certified Tester"] as const;
+
+// Client quotes. The testimonial section renders nothing when this is empty,
+// so a quote can be pulled by deleting its entry. Typed rather than "as const"
+// so that emptiness stays a runtime question and the guard keeps its meaning.
+export type Testimonial = {
+  quote: string;
+  attribution: string;
+  context: string;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "Nhlanhla moved our website to new hosting and took care of the domain, SSL and deployment from start to finish. Updates now go live automatically when we push changes, and the site is monitored so we know it stays up. Quick, clear and professional throughout.",
+    attribution: "FJS Holding",
+    context: "Deployment and hosting",
+  },
+];
+
+// Starting prices. Every figure a client sees on the homepage lives here, so
+// a price change is a one-line edit and never a component change.
+export const pricing = [
+  {
+    name: "Starter website",
+    price: "from R6,500",
+    features: [
+      "Up to 5 pages",
+      "Custom design, built mobile first",
+      "Contact form and WhatsApp link",
+      "Basic SEO and Google Business Profile setup",
+    ],
+    ctaLabel: "Start a project",
+    ctaHref: "/contact",
+  },
+  {
+    name: "Business website",
+    price: "from R12,500",
+    features: [
+      "Up to 10 pages",
+      "Content you can edit yourself",
+      "Blog and analytics",
+      "Full on-page SEO",
+      "Automated tests and CI/CD deployment",
+    ],
+    ctaLabel: "Start a project",
+    ctaHref: "/contact",
+  },
+  {
+    name: "Apps and systems",
+    price: "from R35,000",
+    features: [
+      "Web apps, booking and management systems",
+      "Mobile apps from R60,000",
+      "Quoted after a free 30 minute call",
+    ],
+    ctaLabel: "Book a call",
+    ctaHref: "/contact",
+  },
+] as const;
+
+// Quiet line under the pricing cards, then the billing note below it.
+export const pricingNote =
+  "Care plans from R450 a month. Logos from R1,800. Website quality audits from R2,500.";
+
+export const pricingFinePrint =
+  "Domain registration and third party services are billed at cost and registered in your name.";

@@ -3,48 +3,55 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { processSteps } from "@/lib/constants";
 
-// Border classes per step for mobile (1-col) / md (2-col) / lg (4-col)
+// Border classes per step across the three layouts: 1 column on mobile,
+// 2 at sm, 5 at lg. Mobile and sm separate rows with a bottom rule; the
+// single lg row separates columns with a right rule instead. Step 05 spans
+// both sm columns so the 2-column layout never ends on a half-empty row.
 const stepBorders = [
-  "border-b border-border md:border-r lg:border-b-0",
-  "border-b border-border lg:border-b-0 lg:border-r",
-  "border-b border-border md:border-b-0 md:border-r",
-  "",
+  "border-b border-line sm:border-r lg:border-b-0",
+  "border-b border-line lg:border-b-0 lg:border-r",
+  "border-b border-line sm:border-r lg:border-b-0",
+  "border-b border-line lg:border-b-0 lg:border-r",
+  "sm:col-span-2 lg:col-span-1",
 ];
 
 export function Process() {
   return (
-    <section id="process" className="py-[clamp(100px,14vw,180px)]">
+    <section id="process" className="py-[clamp(64px,9vw,104px)]">
       <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
 
         <Reveal>
-          <div className="mb-[clamp(56px,8vw,96px)] max-w-[640px]">
-            <span className="section-label">How We Work</span>
-            <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight">
-              A proven process from{" "}
-              <span className="gradient-text">idea to launch</span>
+          <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
+            <span className="section-label">How we ship</span>
+            <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight text-ink">
+              A delivery process built around quality
             </h2>
-            <p className="mt-5 text-[1rem] leading-relaxed text-text-secondary">
-              Four clear stages, no guesswork. Every project follows the same
-              disciplined path from brief to delivery.
+            <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
+              Every project follows the same five stages, so you always know
+              what is happening and what comes next.
             </p>
           </div>
         </Reveal>
 
-        {/* Top rule doubles as the journey line spanning all four steps */}
-        <div className="border-t border-brand-accent/20">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4">
+        {/* Top rule doubles as the journey line spanning all five steps */}
+        <div className="border-t border-line">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-5">
             {processSteps.map((step, i) => (
-              <Reveal key={step.number} delay={i * 0.1} className="h-full">
-                <div
-                  className={`group h-full px-8 pt-10 pb-12 lg:px-10 transition-colors duration-300 hover:bg-surface-dark-2 ${stepBorders[i]}`}
-                >
-                  <div className="mb-7 font-mono text-[clamp(2.5rem,4vw,3.75rem)] font-bold leading-none text-brand-accent/25 transition-colors duration-300 group-hover:text-brand-accent/50">
+              <Reveal
+                key={step.number}
+                delay={i * 0.08}
+                className={`h-full ${stepBorders[i]}`}
+              >
+                {/* Tighter horizontal padding at lg: five columns inside the
+                    1200px shell leave about 208px each. */}
+                <div className="group h-full px-8 pt-10 pb-12 transition-colors duration-300 hover:bg-surface lg:px-6">
+                  <div className="mb-7 font-mono text-[clamp(2.25rem,3.5vw,3rem)] font-bold leading-none text-muted transition-colors duration-300 group-hover:text-brand-primary">
                     {step.number}
                   </div>
-                  <h3 className="mb-3 text-[1.05rem] font-semibold leading-snug tracking-tight">
+                  <h3 className="mb-3 text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
                     {step.title}
                   </h3>
-                  <p className="text-[0.9375rem] leading-relaxed text-text-secondary">
+                  <p className="text-[0.9375rem] leading-relaxed text-ink-secondary">
                     {step.description}
                   </p>
                 </div>

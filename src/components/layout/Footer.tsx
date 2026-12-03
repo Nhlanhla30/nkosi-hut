@@ -1,57 +1,76 @@
+import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { siteConfig } from "@/lib/constants";
+import { siteConfig, tools, credentials, whatsappLink } from "@/lib/constants";
 
+// Every entry points somewhere real. Service links share the services
+// section until the dedicated service pages land, and mirror the five
+// services on the homepage.
 const footerLinks = {
   services: [
-    { label: "Web Development", href: "#services" },
-    { label: "Mobile Apps", href: "#services" },
-    { label: "UI/UX Design", href: "#services" },
-    { label: "Cloud & DevOps", href: "#services" },
+    { label: "Websites and web apps", href: "/#services" },
+    { label: "Mobile apps", href: "/#services" },
+    { label: "Testing and QA", href: "/#services" },
+    { label: "DevOps and cloud", href: "/#services" },
+    { label: "Design", href: "/#services" },
   ],
   company: [
-    { label: "About Us", href: "#about" },
-    { label: "Our Process", href: "#process" },
-    { label: "Portfolio", href: "#" },
-    { label: "Careers", href: "#" },
+    { label: "About", href: "/about" },
+    { label: "Our work", href: "/#work" },
+    { label: "How we ship", href: "/#process" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "Contact", href: "/contact" },
   ],
+  // WhatsApp drops out of the column when no number is configured.
   connect: [
-    { label: siteConfig.email, href: `mailto:${siteConfig.email}` },
-    { label: "LinkedIn", href: siteConfig.links.linkedin },
-    { label: "GitHub", href: siteConfig.links.github },
-    { label: "Twitter / X", href: siteConfig.links.twitter },
+    { label: siteConfig.email, href: `mailto:${siteConfig.email}`, external: true },
+    ...(siteConfig.whatsappNumber
+      ? [
+          {
+            label: `WhatsApp: ${siteConfig.whatsappDisplay}`,
+            href: whatsappLink(),
+            external: true,
+          },
+        ]
+      : []),
+    { label: "LinkedIn", href: siteConfig.links.linkedin, external: true },
+    { label: "GitHub", href: siteConfig.links.github, external: true },
   ],
 };
+
+const headingClass =
+  "mb-5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-white/60";
+const linkClass =
+  "text-sm text-white/75 transition-colors hover:text-brand-lime";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-[1] border-t border-border pt-16 pb-8">
+    <footer className="bg-ink pt-16 pb-8 text-white">
       <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
-        <div className="mb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+
           {/* Brand */}
           <div>
-            <Logo size="md" />
-            <p className="mt-4 max-w-[280px] text-sm leading-relaxed text-text-secondary">
-              South African tech agency crafting modern digital solutions that
-              drive real business growth.
+            <Logo size="md" tone="onDark" />
+            <p className="mt-5 max-w-[300px] text-sm leading-relaxed text-white/75">
+              Software studio in Johannesburg building, testing and shipping
+              web and mobile products.
+            </p>
+            <p className="mt-5 text-xs leading-relaxed text-white/60">
+              {siteConfig.legalName}. Reg. No. {siteConfig.registration}
             </p>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="mb-5 text-xs font-medium uppercase tracking-[0.12em] text-text-muted">
-              Services
-            </h4>
+            <h4 className={headingClass}>Services</h4>
             <ul className="flex flex-col gap-3">
               {footerLinks.services.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-text-secondary transition-colors hover:text-brand-accent"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -59,18 +78,13 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="mb-5 text-xs font-medium uppercase tracking-[0.12em] text-text-muted">
-              Company
-            </h4>
+            <h4 className={headingClass}>Company</h4>
             <ul className="flex flex-col gap-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-text-secondary transition-colors hover:text-brand-accent"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,15 +92,16 @@ export function Footer() {
 
           {/* Connect */}
           <div>
-            <h4 className="mb-5 text-xs font-medium uppercase tracking-[0.12em] text-text-muted">
-              Connect
-            </h4>
+            <h4 className={headingClass}>Connect</h4>
             <ul className="flex flex-col gap-3">
               {footerLinks.connect.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-sm text-text-secondary transition-colors hover:text-brand-accent"
+                    className={`${linkClass} break-words`}
+                    {...(link.href.startsWith("http")
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
                   >
                     {link.label}
                   </a>
@@ -96,55 +111,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 text-xs text-text-muted sm:flex-row">
-          <span>
-            &copy; {currentYear} {siteConfig.name}. All rights reserved.
-          </span>
-          <div className="flex items-center gap-5">
-            <a
-              href={siteConfig.links.linkedin}
-              aria-label="LinkedIn"
-              className="transition-colors hover:text-brand-accent"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-            </a>
-            <a
-              href={siteConfig.links.github}
-              aria-label="GitHub"
-              className="transition-colors hover:text-brand-accent"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-              </svg>
-            </a>
-            <a
-              href={siteConfig.links.twitter}
-              aria-label="Twitter / X"
-              className="transition-colors hover:text-brand-accent"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
+        {/* Tooling and credentials */}
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/60">
+              Tools we work with
+            </span>
+            {tools.map((tool) => (
+              <span key={tool} className="text-sm text-white/75">
+                {tool}
+              </span>
+            ))}
           </div>
+          <p className="text-sm text-white/75">{credentials.join(", ")}</p>
+        </div>
+
+        {/* Bottom */}
+        <div className="mt-8 border-t border-white/10 pt-8 text-xs text-white/60">
+          &copy; {currentYear} {siteConfig.name}. All rights reserved.
         </div>
       </div>
     </footer>

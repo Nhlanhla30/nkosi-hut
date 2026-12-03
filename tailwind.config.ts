@@ -9,48 +9,41 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Brand. Primary carries all text, links and solid buttons.
+        // Lime is decorative only: rules, dots, the logo mark, small highlights.
+        // Lime is 2.19:1 on white, so it must never carry text on a light surface.
         brand: {
           primary: "#176331",
-          "primary-light": "#1e7d3e",
           "primary-dark": "#0f4a24",
-          accent: "#8abe53",
-          "accent-light": "#a0d06a",
-          "accent-dark": "#6f9a3f",
+          lime: "#8abe53",
         },
-        surface: {
-          dark: "#0a0f0d",
-          "dark-2": "#0f1613",
-          "dark-3": "#141f1a",
-          DEFAULT: "#1a2820",
-          light: "#243830",
+
+        // Surfaces
+        bg: "#ffffff",
+        surface: "#f5f7f4",
+
+        // Text. ink 16.89:1 and ink-secondary 7.20:1 on white, both AA.
+        // muted is 3.70:1, so it is reserved for large decorative numerals
+        // and non-text use, never for body copy.
+        ink: {
+          DEFAULT: "#10201a",
+          secondary: "#4b5b52",
         },
-        text: {
-          primary: "#f0f5f2",
-          secondary: "#8fa898",
-          muted: "#5a7566",
-        },
-        border: {
-          DEFAULT: "rgba(138, 190, 83, 0.12)",
-          hover: "rgba(138, 190, 83, 0.3)",
+        muted: "#7b887f",
+
+        // Hairlines and dividers. "field" is the form control boundary: it is
+        // 3.70:1 on white, clearing WCAG 1.4.11's 3:1 for UI components, which
+        // the lighter DEFAULT hairline does not. Keep it separate from the
+        // muted text token so a text tweak cannot push fields below 3:1.
+        line: {
+          DEFAULT: "#e3e8e4",
+          strong: "#cfd6d0",
+          field: "#7b887f",
         },
       },
       fontFamily: {
         display: ["var(--font-outfit)", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
-      },
-      animation: {
-        "fade-in-up": "fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-        pulse: "pulse 2s ease-in-out infinite",
-      },
-      keyframes: {
-        fadeInUp: {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        pulse: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.4" },
-        },
       },
     },
   },

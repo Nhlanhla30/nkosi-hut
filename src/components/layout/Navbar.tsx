@@ -7,11 +7,13 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
 import { navLinks, siteConfig } from "@/lib/constants";
+import { useMobileMenu } from "@/components/layout/MobileMenuProvider";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  // Shared so the floating WhatsApp button can hide while the menu is open.
+  const { open: mobileOpen, setOpen: setMobileOpen } = useMobileMenu();
   const pathname = usePathname();
 
   useEffect(() => {
@@ -35,25 +37,25 @@ export function Navbar() {
     cn(
       "text-[0.8125rem] font-light tracking-[0.05em] transition-colors duration-500",
       isActive(href)
-        ? "text-brand-accent"
-        : "text-text-secondary/65 hover:text-text-primary"
+        ? "text-brand-primary"
+        : "text-ink-secondary hover:text-ink"
     );
 
   const mobileLinkClass = (href: string) =>
     cn(
       "text-2xl font-light tracking-wide transition-colors duration-300",
       isActive(href)
-        ? "text-brand-accent"
-        : "text-text-secondary hover:text-text-primary"
+        ? "text-brand-primary"
+        : "text-ink-secondary hover:text-ink"
     );
 
   return (
     <nav
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-50 border-b border-line transition-all duration-300",
         scrolled
-          ? "border-b border-white/[0.05] bg-[#0a0f0d]/82 py-4 backdrop-blur-2xl"
-          : "py-6"
+          ? "bg-white/90 py-4 shadow-[0_1px_12px_rgba(16,32,26,0.07)] backdrop-blur-xl"
+          : "bg-white py-6"
       )}
     >
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-[clamp(20px,5vw,80px)]">
@@ -77,16 +79,16 @@ export function Navbar() {
           <li>
             <Link
               href="/contact"
-              className="inline-block rounded-md bg-brand-accent px-5 py-[0.45rem] text-[0.8125rem] font-semibold text-surface-dark transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_0_20px_rgba(138,190,83,0.38)]"
+              className="inline-block rounded-md bg-brand-primary px-5 py-[0.45rem] text-[0.8125rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
             >
               Get in Touch
             </Link>
           </li>
         </ul>
 
-        {/* Mobile toggle — relative required so z-[60] creates a stacking context above the z-50 overlay */}
+        {/* Mobile toggle: relative is required so z-[60] creates a stacking context above the z-50 overlay */}
         <button
-          onClick={() => setMobileOpen((v) => !v)}
+          onClick={() => setMobileOpen(!mobileOpen)}
           className="relative z-[60] md:hidden"
           aria-label="Toggle navigation"
           aria-expanded={mobileOpen}
@@ -101,7 +103,7 @@ export function Navbar() {
                 transition={{ duration: 0.18 }}
                 className="block"
               >
-                <X size={22} className="text-text-primary" />
+                <X size={22} className="text-ink" />
               </motion.span>
             ) : (
               <motion.span
@@ -112,7 +114,7 @@ export function Navbar() {
                 transition={{ duration: 0.18 }}
                 className="block"
               >
-                <Menu size={22} className="text-text-secondary" />
+                <Menu size={22} className="text-ink" />
               </motion.span>
             )}
           </AnimatePresence>
@@ -127,7 +129,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
-              className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-[#0a0f0d] md:hidden"
+              className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-white md:hidden"
             >
               {navLinks.map((link, i) => (
                 <motion.div
@@ -154,7 +156,7 @@ export function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 inline-block rounded-md bg-brand-accent px-8 py-3 text-base font-semibold text-surface-dark transition-all duration-300 hover:scale-[1.03]"
+                  className="mt-2 inline-block rounded-md bg-brand-primary px-8 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
                 >
                   Get in Touch
                 </Link>

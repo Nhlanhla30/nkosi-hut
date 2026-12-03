@@ -3,9 +3,12 @@ import { cn } from "@/lib/utils";
 interface LogoProps {
   className?: string;
   size?: "sm" | "md" | "lg";
+  // "onLight" is the default white-page treatment. "onDark" is for the
+  // ink footer, where lime clears AA at 7.70:1 and dark green would not.
+  tone?: "onLight" | "onDark";
 }
 
-export function Logo({ className, size = "md" }: LogoProps) {
+export function Logo({ className, size = "md", tone = "onLight" }: LogoProps) {
   const iconSize = size === "sm" ? 28 : size === "md" ? 36 : 44;
   const textSize =
     size === "sm"
@@ -30,11 +33,15 @@ export function Logo({ className, size = "md" }: LogoProps) {
           <path d="M78.508 74.67c-0.257 0-0.503 0.039-0.742 0.097l-3.768-5.023V49.04c0-0.313-0.118-0.614-0.329-0.845l-8.208-8.954 6.114-6.114c0.363 0.146 0.757 0.231 1.172 0.231 1.748 0 3.169-1.422 3.169-3.17 0-1.748-1.422-3.17-3.169-3.17-1.748 0-3.17 1.422-3.17 3.17 0 0.415 0.085 0.808 0.23 1.171l-6.038 6.037-3.066-3.345 10.872-10.872c0.363 0.145 0.757 0.23 1.172 0.23 1.748 0 3.169-1.422 3.169-3.17s-1.422-3.17-3.169-3.17c-1.748 0-3.17 1.422-3.17 3.17 0 0.415 0.085 0.809 0.23 1.172L59.013 32.207l-6.135-6.693V23.15c1.127-0.486 1.92-1.607 1.92-2.911 0-1.748-1.422-3.17-3.17-3.17-1.748 0-3.17 1.422-3.17 3.17 0 1.304 0.792 2.425 1.92 2.911V26c0 0.061 0.026 0.114 0.035 0.172 0.014 0.095 0.021 0.189 0.057 0.279 0.033 0.086 0.088 0.156 0.139 0.231 0.035 0.053 0.053 0.114 0.098 0.162l20.792 22.682V70.16c0 0.271 0.087 0.534 0.25 0.75l4.021 5.362c-0.267 0.464-0.432 0.995-0.432 1.568 0 1.748 1.422 3.17 3.17 3.17 1.748 0 3.17-1.422 3.17-3.17S80.255 74.67 78.508 74.67z" />
         </g>
       </svg>
-      <span
-        className={cn("font-bold tracking-tight", textSize)}
-      >
-        <span className="text-brand-primary-light">NKOSI</span>
-        <span className="text-brand-accent">HUT</span>
+      <span className={cn("font-bold tracking-tight", textSize)}>
+        <span className={tone === "onDark" ? "text-white" : "text-ink"}>
+          NKOSI
+        </span>
+        <span
+          className={tone === "onDark" ? "text-brand-lime" : "text-brand-primary"}
+        >
+          HUT
+        </span>
       </span>
     </div>
   );
