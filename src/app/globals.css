@@ -10,6 +10,20 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+
+    /* Anchor jumps have to clear the fixed navbar, or the section lands
+       underneath it and its eyebrow is cut off. The navbar is tallest
+       unscrolled: 24px of padding each side plus a 1px border, over a 44px
+       toggle on mobile and a 36px logo on desktop, so 93px and 85px. These
+       values clear the taller of the two at each breakpoint and still leave
+       a gap above the eyebrow once the navbar shrinks on scroll. */
+    scroll-padding-top: 7rem;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 6.5rem;
+    }
   }
 
   body {

@@ -1,13 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/ui/Logo";
 import { navLinks, siteConfig } from "@/lib/constants";
 import { useMobileMenu } from "@/components/layout/MobileMenuProvider";
+import { MenuToggle, MobileMenu } from "@/components/layout/MobileMenu";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -15,17 +14,14 @@ export function Navbar() {
   // Shared so the floating WhatsApp button can hide while the menu is open.
   const { open: mobileOpen, setOpen: setMobileOpen } = useMobileMenu();
   const pathname = usePathname();
+  // Focus returns here when the menu closes.
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileOpen]);
 
   // Active only on exact page routes; anchor links (/#...) never receive active state
   const isActive = (href: string) => !href.includes("#") && pathname === href;
@@ -42,16 +38,9 @@ export function Navbar() {
         : "text-ink-secondary hover:text-ink"
     );
 
-  const mobileLinkClass = (href: string) =>
-    cn(
-      "text-2xl font-light tracking-wide transition-colors duration-300",
-      isActive(href)
-        ? "text-brand-primary"
-        : "text-ink-secondary hover:text-ink"
-    );
-
   return (
-    <nav
+    <>
+      <nav
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b border-line transition-all duration-300",
         scrolled
@@ -87,86 +76,26 @@ export function Navbar() {
           </li>
         </ul>
 
-        {/* Mobile toggle: relative is required so z-[60] creates a stacking context above the z-50 overlay */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="relative z-[60] md:hidden"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileOpen}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {mobileOpen ? (
-              <motion.span
-                key="close"
-                initial={{ opacity: 0, rotate: -45 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: 45 }}
-                transition={{ duration: 0.18 }}
-                className="block"
-              >
-                <X size={22} className="text-ink" />
-              </motion.span>
-            ) : (
-              <motion.span
-                key="open"
-                initial={{ opacity: 0, rotate: 45 }}
-                animate={{ opacity: 1, rotate: 0 }}
-                exit={{ opacity: 0, rotate: -45 }}
-                transition={{ duration: 0.18 }}
-                className="block"
-              >
-                <Menu size={22} className="text-ink" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </button>
+        {/* Mobile toggle. The panel itself is a sibling of this nav, below. */}
+        <MenuToggle
+          open={false}
+          onClick={() => setMobileOpen(true)}
+          buttonRef={toggleRef}
+          className="md:hidden"
+        />
 
-        {/* Mobile menu overlay */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              key="mobile-menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22 }}
-              className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-white md:hidden"
-            >
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.href}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.06 + i * 0.055, duration: 0.35 }}
-                >
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={mobileLinkClass(link.href)}
-                  >
-                    {link.label}
-                  </Link>
-                </motion.div>
-              ))}
+        </div>
+      </nav>
 
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.06 + navLinks.length * 0.055, duration: 0.35 }}
-              >
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-2 inline-block rounded-md bg-brand-primary px-8 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
-                >
-                  Get in Touch
-                </Link>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-      </div>
-    </nav>
+      {/* Outside the nav on purpose: the nav carries backdrop-filter once
+          scrolled, which would make this panel size to the nav instead of
+          the viewport. */}
+      <MobileMenu
+        open={mobileOpen}
+        scrolled={scrolled}
+        onClose={() => setMobileOpen(false)}
+        returnFocusRef={toggleRef}
+      />
+    </>
   );
 }
