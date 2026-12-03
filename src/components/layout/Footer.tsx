@@ -17,7 +17,8 @@ const footerLinks = {
     { label: "Pricing", href: "/#pricing" },
     { label: "Contact", href: "/contact" },
   ],
-  // WhatsApp drops out of the column when no number is configured.
+  // WhatsApp and LinkedIn each drop out of the column when their entry
+  // in siteConfig is empty.
   connect: [
     { label: siteConfig.email, href: `mailto:${siteConfig.email}`, external: true },
     ...(siteConfig.whatsappNumber
@@ -29,7 +30,15 @@ const footerLinks = {
           },
         ]
       : []),
-    { label: "LinkedIn", href: siteConfig.links.linkedin, external: true },
+    ...(siteConfig.links.linkedin
+      ? [
+          {
+            label: "LinkedIn",
+            href: siteConfig.links.linkedin,
+            external: true,
+          },
+        ]
+      : []),
     { label: "GitHub", href: siteConfig.links.github, external: true },
   ],
 };
