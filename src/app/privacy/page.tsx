@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/lib/constants";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
+  path: "/privacy",
   title: "Privacy Policy",
   description:
     "How Nkosi Hut collects, uses and protects personal information submitted through this website, written in plain language with POPIA in mind.",
-  alternates: { canonical: "/privacy" },
-};
+});
 
 // Set by hand rather than from the build date: a deploy that changes nothing
 // in this policy should not claim the policy was updated.

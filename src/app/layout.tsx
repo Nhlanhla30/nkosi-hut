@@ -51,20 +51,14 @@ export const metadata: Metadata = {
     siteName: "Nkosi Hut",
     title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
     description: siteDescription,
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Nkosi Hut software studio in Johannesburg",
-      },
-    ],
+    // No images entry: opengraph-image.tsx in this directory supplies the
+    // image for every route that does not define its own.
   },
   twitter: {
     card: "summary_large_image",
     title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
     description: siteDescription,
-    images: ["/images/og-image.png"],
+    // twitter-image.tsx supplies the card image.
   },
   robots: {
     index: true,
@@ -96,7 +90,7 @@ const jsonLd = {
   legalName: siteConfig.legalName,
   url: siteConfig.url,
   logo: `${siteConfig.url}/images/logo-color.svg`,
-  image: `${siteConfig.url}/images/og-image.png`,
+  image: `${siteConfig.url}/opengraph-image`,
   description: siteDescription,
   email: siteConfig.email,
   ...(siteConfig.whatsappNumber

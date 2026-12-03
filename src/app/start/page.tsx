@@ -1,36 +1,16 @@
 import type { Metadata } from "next";
 import { ProjectBrief } from "@/components/brief/ProjectBrief";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+const DESCRIPTION =
+  "Tell us what you need and we will come back with a fixed quote. A short project brief covering your project, budget, timeline and contact details.";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/start",
   title: "Start a Project",
-  description:
-    "Tell us what you need and we will come back with a fixed quote. A short project brief covering your project, budget, timeline and contact details.",
-  alternates: { canonical: "/start" },
-  openGraph: {
-    type: "website",
-    locale: "en_ZA",
-    url: "https://nkosihut.co.za/start",
-    siteName: "Nkosi Hut",
-    title: "Start a Project | Nkosi Hut",
-    description:
-      "Tell us what you need and we will come back with a fixed quote. A short project brief covering your project, budget, timeline and contact details.",
-    images: [
-      {
-        url: "/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Start a project with Nkosi Hut",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Start a Project | Nkosi Hut",
-    description:
-      "Tell us what you need and we will come back with a fixed quote.",
-    images: ["/images/og-image.png"],
-  },
-};
+  description: DESCRIPTION,
+  imageAlt: "Start a project with Nkosi Hut",
+});
 
 export default function StartPage() {
   return (

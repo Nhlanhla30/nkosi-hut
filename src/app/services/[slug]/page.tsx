@@ -50,20 +50,12 @@ export async function generateMetadata({
       siteName: siteConfig.name,
       title: page.metaTitle,
       description: page.metaDescription,
-      images: [
-        {
-          url: "/images/og-image.png",
-          width: 1200,
-          height: 630,
-          alt: `${page.navLabel} from Nkosi Hut`,
-        },
-      ],
+      // opengraph-image.tsx in this route supplies a per-service image.
     },
     twitter: {
       card: "summary_large_image",
       title: page.metaTitle,
       description: page.metaDescription,
-      images: ["/images/og-image.png"],
     },
   };
 }
