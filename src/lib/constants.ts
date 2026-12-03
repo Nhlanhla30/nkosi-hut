@@ -3,7 +3,7 @@ export const siteConfig = {
   legalName: "Nkosi Hut (Pty) Ltd",
   registration: "2023/656746/07",
   url: "https://nkosihut.co.za",
-  email: "nhlanhla@nkosihut.co.za",
+  email: "hello@nkosihut.co.za",
   description:
     "Johannesburg software studio building websites, web apps and mobile apps for South African businesses, with automated testing and CI/CD on every build.",
   // Digits only, international format, no plus and no spaces: this is the

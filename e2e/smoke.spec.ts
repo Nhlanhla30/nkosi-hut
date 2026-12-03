@@ -87,3 +87,39 @@ test("no personal LinkedIn profile is linked anywhere", async ({
     );
   }
 });
+
+test("security.txt is published with a security contact", async ({
+  request,
+}) => {
+  const response = await request.get("/.well-known/security.txt");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toContain("text/plain");
+
+  const body = await response.text();
+  expect(body).toContain("Contact: mailto:security@nkosihut.co.za");
+  expect(body).toContain("Canonical: https://nkosihut.co.za/.well-known/security.txt");
+
+  // RFC 9116 makes the file invalid once Expires passes, so a lapsed date
+  // should fail here rather than quietly go stale in production.
+  const expires = body.match(/^Expires:\s*(.+)$/m);
+  expect(expires, "security.txt should declare an Expires date").not.toBeNull();
+  expect(new Date(expires![1]).getTime()).toBeGreaterThan(Date.now());
+});
+
+test("the public email is hello@, not a personal address", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await request.get("/sitemap.xml");
+  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+    (match) => new URL(match[1]).pathname
+  );
+
+  for (const path of paths) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html, `${path} should not expose the old address`).not.toContain(
+      "nhlanhla@nkosihut.co.za"
+    );
+  }
+});
