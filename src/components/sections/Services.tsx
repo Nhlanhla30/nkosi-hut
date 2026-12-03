@@ -62,12 +62,8 @@ export function Services() {
                   <div className="mx-8 h-px bg-line" />
 
                   {/* Text content */}
-                  <div className="relative z-10 flex flex-1 flex-col px-8 pt-6 pb-9">
-                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.25em] text-ink-secondary">
-                      {service.number}
-                    </span>
-
-                    <h3 className="mt-3 text-[1.2rem] font-semibold leading-snug tracking-tight text-ink">
+                  <div className="relative z-10 flex flex-1 flex-col px-8 pt-7 pb-9">
+                    <h3 className="text-[1.2rem] font-semibold leading-snug tracking-tight text-ink">
                       {service.title}
                     </h3>
 

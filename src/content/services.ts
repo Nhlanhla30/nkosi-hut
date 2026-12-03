@@ -12,7 +12,6 @@
 // personal first name.
 
 export type ServiceStage = {
-  number: string;
   title: string;
   line: string;
 };
@@ -95,27 +94,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Plan",
         line: "We agree the page list, features and a fixed price from your written brief.",
       },
       {
-        number: "02",
         title: "Build",
         line: "Design and development in short cycles, with a preview link at every stage.",
       },
       {
-        number: "03",
         title: "Test",
         line: "Automated tests cover the pages and forms that matter before launch.",
       },
       {
-        number: "04",
         title: "Deploy",
         line: "The site goes live through a CI/CD pipeline, not a manual upload.",
       },
       {
-        number: "05",
         title: "Monitor",
         line: "Uptime monitoring, with an optional care plan for updates and backups.",
       },
@@ -189,27 +183,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Plan",
         line: "We agree the screens, features and a fixed price from your written brief.",
       },
       {
-        number: "02",
         title: "Build",
         line: "One codebase for both platforms, with installable builds as we go.",
       },
       {
-        number: "03",
         title: "Test",
         line: "Automated tests run on every build, on both iOS and Android.",
       },
       {
-        number: "04",
         title: "Deploy",
         line: "We handle submission to the App Store and the Play Store.",
       },
       {
-        number: "05",
         title: "Monitor",
         line: "Crash and uptime monitoring after release, so problems surface early.",
       },
@@ -273,27 +262,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Plan",
         line: "We agree what needs covering and a fixed price from your written brief.",
       },
       {
-        number: "02",
         title: "Build",
         line: "Test cases are written against the journeys that matter to your business.",
       },
       {
-        number: "03",
         title: "Test",
         line: "The suite runs against your software and every failure is reported in writing.",
       },
       {
-        number: "04",
         title: "Deploy",
         line: "Tests are wired into your pipeline so they run before anything goes live.",
       },
       {
-        number: "05",
         title: "Monitor",
         line: "The suite keeps running as your software changes, catching regressions early.",
       },
@@ -372,27 +356,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Plan",
         line: "We agree the hosting, pipeline and a fixed price from your written brief.",
       },
       {
-        number: "02",
         title: "Build",
         line: "Infrastructure is written as code with Terraform, not clicked together by hand.",
       },
       {
-        number: "03",
         title: "Test",
         line: "The pipeline runs your tests first, so a broken change never reaches production.",
       },
       {
-        number: "04",
         title: "Deploy",
         line: "Every update ships through GitHub Actions. No manual uploads, no surprises.",
       },
       {
-        number: "05",
         title: "Monitor",
         line: "Uptime monitoring and an optional care plan keep the site online and current.",
       },
@@ -466,27 +445,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Plan",
         line: "We agree the direction and a fixed price from your written brief.",
       },
       {
-        number: "02",
         title: "Build",
         line: "Three concepts, then revisions on the one you choose.",
       },
       {
-        number: "03",
         title: "Test",
         line: "The design is checked at the sizes it will really be used at.",
       },
       {
-        number: "04",
         title: "Deploy",
         line: "Final files handed over in every format you need for print and screen.",
       },
       {
-        number: "05",
         title: "Monitor",
         line: "The brand carries into any site or app we build for you afterwards.",
       },
@@ -576,27 +550,22 @@ export const servicePages: ServicePage[] = [
     ],
     stages: [
       {
-        number: "01",
         title: "Scope and permission",
         line: "Written authorisation and an agreed scope before any testing starts.",
       },
       {
-        number: "02",
         title: "Scan",
         line: "Automated checks, including dependency scanning and an OWASP ZAP baseline scan.",
       },
       {
-        number: "03",
         title: "Review",
         line: "Manual review of logins, access rules and exposed secrets.",
       },
       {
-        number: "04",
         title: "Fix",
         line: "We fix what is in scope, or hand your developer clear instructions.",
       },
       {
-        number: "05",
         title: "Report",
         line: "A plain language report of what was found and what was fixed.",
       },
