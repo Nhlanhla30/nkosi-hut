@@ -123,3 +123,75 @@ test("the public email is hello@, not a personal address", async ({
     );
   }
 });
+
+// Tool and tech-stack names were taken out of the visitor-facing copy so the
+// site reads in outcomes rather than in a stack list. This guards that: the
+// names are easy to reintroduce in a hurry, and a tender reader should not
+// have to translate them. ISTQB, OWASP and POPIA are deliberately absent from
+// the list, being a certification and two standards rather than tools.
+//
+// /privacy is excluded on purpose. POPIA requires that the actual recipients
+// of personal information are named, so the processors there have to stay.
+const TOOL_NAMES = [
+  "Next.js",
+  "React Native",
+  "React",
+  "Expo",
+  "Firebase",
+  "Firestore",
+  "Vercel",
+  "Sanity",
+  "Resend",
+  "Supabase",
+  "Tailwind",
+  "GitHub Actions",
+  "AWS",
+  "Terraform",
+  "Docker",
+  "Playwright",
+  "Figma",
+  "Yoco",
+];
+
+test("no tool or tech-stack names in visitor-facing copy", async ({
+  page,
+  request,
+}) => {
+  const sitemap = await request.get("/sitemap.xml");
+  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((match) => new URL(match[1]).pathname)
+    .filter((path) => path !== "/privacy");
+
+  for (const path of paths) {
+    await page.goto(path);
+
+    // Visible text plus the metadata a search result shows, because the
+    // titles, descriptions and keywords are copy a visitor reads too.
+    const meta = await page
+      .locator(
+        [
+          "title",
+          'meta[name="description"]',
+          'meta[name="keywords"]',
+          'meta[property^="og:"]',
+          'meta[name^="twitter:"]',
+        ].join(", ")
+      )
+      .evaluateAll((nodes) =>
+        nodes
+          .map((node) => node.getAttribute("content") ?? node.textContent ?? "")
+          .join(" ")
+      );
+    const text = `${await page.locator("body").innerText()} ${meta}`;
+
+    for (const name of TOOL_NAMES) {
+      // Word boundaries, so "Expo" does not match "Exposed secrets" and
+      // "AWS" does not match a longer word that happens to contain it.
+      const pattern = new RegExp(
+        `\\b${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+        "i"
+      );
+      expect(text, `${path} should not name ${name}`).not.toMatch(pattern);
+    }
+  }
+});

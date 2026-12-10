@@ -2,13 +2,22 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, FlaskConical, GitBranch } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  FlaskConical,
+  GitBranch,
+  Landmark,
+} from "lucide-react";
 import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
 
 const proofPoints = [
   { icon: FlaskConical, label: "Automated tests on every build" },
   { icon: GitBranch, label: "Deployed through CI/CD pipelines" },
   { icon: BadgeCheck, label: "Registered South African company" },
+  { icon: Landmark, label: "CSD registered supplier" },
+  { icon: Award, label: "B-BBEE Level 1" },
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;

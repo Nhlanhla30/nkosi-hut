@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
-import { siteConfig, tools, credentials, whatsappLink } from "@/lib/constants";
+import { siteConfig, credentials, whatsappLink } from "@/lib/constants";
 import { servicePages } from "@/content/services";
 
 // Every entry points somewhere real.
@@ -117,18 +117,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Tooling and credentials */}
+        {/* Credentials */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/60">
-              Tools we work with
-            </span>
-            {tools.map((tool) => (
-              <span key={tool} className="text-sm text-white/75">
-                {tool}
-              </span>
-            ))}
-          </div>
+          <span className="font-mono text-xs uppercase tracking-[0.16em] text-white/60">
+            Credentials
+          </span>
           <p className="text-sm text-white/75">{credentials.join(", ")}</p>
         </div>
 
