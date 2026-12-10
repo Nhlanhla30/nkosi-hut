@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { pricing, pricingNote, pricingFinePrint } from "@/lib/constants";
+import {
+  pricing,
+  pricingNote,
+  pricingFinePrint,
+  pricingProcurementNote,
+} from "@/lib/constants";
 
 // Three equal cards in the same light card style as the service cards.
 // No "most popular" badge and no tier is visually promoted: every figure is
@@ -22,6 +27,10 @@ export function Pricing() {
             <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
               Every project gets a fixed quote before work starts. A 50%
               deposit begins the work and the balance is due at launch.
+            </p>
+            <p className="mt-4 text-[1rem] leading-relaxed text-ink-secondary">
+              Starting prices are for small-business projects. Larger,
+              multi-phase or public-sector projects are quoted on scope.
             </p>
           </div>
         </Reveal>
@@ -71,6 +80,9 @@ export function Pricing() {
             </p>
             <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-ink-secondary">
               {pricingFinePrint}
+            </p>
+            <p className="mt-2.5 text-[0.8125rem] leading-relaxed text-ink-secondary">
+              {pricingProcurementNote}
             </p>
           </div>
         </Reveal>

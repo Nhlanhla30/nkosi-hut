@@ -62,7 +62,7 @@ export const services = [
     title: "Websites and web apps",
     description:
       "Business websites, booking platforms and internal systems built on modern frameworks. Fast on phones, set up for Google, and easy for you to update.",
-    tags: ["Next.js", "React", "CMS", "Payments"],
+    tags: ["Fast on mobile", "Easy to update", "Online payments", "SEO-ready"],
   },
   {
     number: "02",
@@ -70,7 +70,12 @@ export const services = [
     title: "Mobile apps",
     description:
       "iOS and Android apps from a single codebase, taken from first prototype all the way to App Store and Play Store release.",
-    tags: ["React Native", "Expo", "Firebase", "App Stores"],
+    tags: [
+      "iOS and Android",
+      "One codebase",
+      "Secure backend",
+      "App Store release",
+    ],
   },
   {
     number: "03",
@@ -78,7 +83,12 @@ export const services = [
     title: "Testing and QA",
     description:
       "Automated tests that catch problems before your customers do. We test everything we build, and we can add test coverage to software you already have.",
-    tags: ["Playwright", "Test automation", "Regression", "ISTQB"],
+    tags: [
+      "Automated testing",
+      "Regression testing",
+      "Test coverage",
+      "ISTQB certified",
+    ],
   },
   {
     number: "04",
@@ -86,7 +96,12 @@ export const services = [
     title: "DevOps and cloud",
     description:
       "CI/CD pipelines, cloud hosting and monitoring, so every update ships safely and your site stays online.",
-    tags: ["GitHub Actions", "AWS", "Terraform", "Docker"],
+    tags: [
+      "CI/CD pipelines",
+      "Cloud hosting",
+      "Monitoring",
+      "Infrastructure as code",
+    ],
   },
   {
     number: "05",
@@ -94,7 +109,7 @@ export const services = [
     title: "Design",
     description:
       "Logos, brand identities and interfaces that make your business look as good as it works.",
-    tags: ["Figma", "Logos", "UI design", "Branding"],
+    tags: ["Logos", "UI design", "Branding", "Brand identity"],
   },
   {
     number: "06",
@@ -149,10 +164,10 @@ export const projects = [
   },
   {
     number: "02",
-    role: "Mobile app build",
+    role: "Web and mobile app build",
     title: "LJ Trading",
     description:
-      "A workforce management app for construction teams. Time tracking, vehicle logs and project oversight, all from the field.",
+      "A project management system for an electrical and HVAC contracting company: a live web admin portal with role-based access for managing projects, staff and records, plus a companion Android app for teams in the field.",
   },
   {
     number: "03",
@@ -184,16 +199,6 @@ export const clients = [
     logoSrc: "/images/clients/realogix-logo.png",
     alt: "ReaLogix logo",
   },
-] as const;
-
-// Tooling shown in the quiet footer row. Plain text labels, no logos.
-export const tools = [
-  "AWS",
-  "Terraform",
-  "Docker",
-  "GitHub Actions",
-  "Vercel",
-  "Playwright",
 ] as const;
 
 // Certifications, rendered in the about page block and the footer line.
@@ -274,3 +279,8 @@ export const pricingNote =
 
 export const pricingFinePrint =
   "Domain registration and third party services are billed at cost and registered in your name.";
+
+// Procurement line under the billing note, for corporate and public-sector
+// buyers whose payment terms are set by their own process rather than ours.
+export const pricingProcurementNote =
+  "Corporate and public-sector clients: payment terms follow your procurement process.";

@@ -79,14 +79,14 @@ export const servicePages: ServicePage[] = [
     heading: "Website development in Johannesburg",
     metaTitle: "Website Development in Johannesburg | Nkosi Hut",
     metaDescription:
-      "Custom, mobile first websites and web apps built on Next.js for South African businesses. Fixed quote before work starts. Starter sites from R6,500.",
+      "Custom, mobile first websites and web apps built on a modern web framework for South African businesses. Fixed quote before work starts. From R6,500.",
     intro:
       "We design and build websites and web apps for South African businesses, from a five page starter site to a booking or management system. Every site is custom designed, built mobile first, and set up so you can keep it up to date yourself.",
     deliverablesHeading: "Included in every website build",
     deliverables: [
       "Custom design, built mobile first rather than shrunk down from a desktop layout",
-      "Built on Next.js, so pages load fast and are ready for search engines",
-      "Content you can edit yourself through Sanity CMS",
+      "Built on a modern web framework, so pages load fast and are ready for search engines",
+      "Content you can edit yourself through a simple content management system",
       "SEO setup covering titles, descriptions, sitemap and structured data",
       "Contact form and WhatsApp link wired up and tested",
       "Google Business Profile setup on starter sites",
@@ -141,7 +141,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Can I update the website myself?",
         answer:
-          "Yes. Business websites are built with Sanity CMS, so you can edit text and images yourself without touching code. We set it up and show you how it works.",
+          "Yes. Business websites come with a content management system, so you can edit text and images yourself without touching code. We set it up and show you how it works.",
       },
       {
         question: "Who owns the domain and the code?",
@@ -168,14 +168,14 @@ export const servicePages: ServicePage[] = [
     heading: "Mobile app development in Johannesburg",
     metaTitle: "Mobile App Development in Johannesburg | Nkosi Hut",
     metaDescription:
-      "iOS and Android apps built from one React Native codebase for South African businesses, from first prototype to App Store and Play Store release.",
+      "iOS and Android apps built from a single codebase for South African businesses, from first prototype to App Store and Play Store release.",
     intro:
-      "We build iOS and Android apps from a single React Native codebase, so one piece of work serves both platforms. Nkosi Hut takes an app from first prototype through to App Store and Play Store release.",
+      "We build iOS and Android apps from a single codebase, so one piece of work serves both platforms. Nkosi Hut takes an app from first prototype through to App Store and Play Store release.",
     deliverablesHeading: "Included in every app build",
     deliverables: [
-      "One React Native and Expo codebase serving both iOS and Android",
+      "One codebase serving both iOS and Android",
       "Screen by screen design agreed before development starts",
-      "Firebase backend for accounts, data and notifications",
+      "A secure backend for accounts, data and notifications",
       "Builds you can install and try on your own device during development",
       "App Store and Play Store submission handled for you",
       "Store listing assets, including icon, screenshots and description",
@@ -220,7 +220,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do I need separate iOS and Android apps?",
         answer:
-          "No. We build both from a single React Native codebase, so features and fixes land on both platforms from the same work.",
+          "No. We build both from a single codebase, so features and fixes land on both platforms from the same work.",
       },
       {
         question: "Can you publish the app to the App Store and Play Store?",
@@ -247,12 +247,12 @@ export const servicePages: ServicePage[] = [
     heading: "Test automation and QA in Johannesburg",
     metaTitle: "Test Automation and QA in Johannesburg | Nkosi Hut",
     metaDescription:
-      "Playwright test automation, regression suites and website audits from Nkosi Hut in Johannesburg. Led by an ISTQB certified tester. Audits from R2,500.",
+      "Test automation, regression suites and website audits from Nkosi Hut in Johannesburg. Led by an ISTQB certified tester. Audits from R2,500.",
     intro:
       "Nkosi Hut writes automated tests that catch problems before your customers do. We test everything we build, and we can add test coverage to software you already have.",
     deliverablesHeading: "Included in every testing engagement",
     deliverables: [
-      "Automated end to end tests written with Playwright",
+      "Automated end to end tests covering the journeys your customers use",
       "A regression suite that re-runs on every change",
       "Test coverage added to software you already have",
       "Tests wired into your CI/CD pipeline so they run on every deployment",
@@ -319,7 +319,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "What do you write the tests with?",
         answer:
-          "We write automated tests with Playwright and wire them into CI/CD pipelines, so the suite runs on every change rather than only when someone remembers to run it.",
+          "We write automated tests with industry standard test automation tooling and wire them into CI/CD pipelines, so the suite runs on every change rather than only when someone remembers to run it.",
       },
       {
         question: "What testing qualifications do you have?",
@@ -343,13 +343,13 @@ export const servicePages: ServicePage[] = [
     metaDescription:
       "CI/CD pipelines, cloud hosting, uptime monitoring and hosting migrations from Nkosi Hut in Johannesburg. Care plans from R450 a month.",
     intro:
-      "Nkosi Hut sets up the pipelines and hosting that get your software live safely and keep it there. That covers CI/CD with GitHub Actions, hosting on Vercel and AWS, and monitoring that tells us when something is wrong.",
+      "Nkosi Hut sets up the pipelines and hosting that get your software live safely and keep it there. That covers CI/CD pipelines, hosting on reliable cloud infrastructure, and monitoring that tells us when something is wrong.",
     deliverablesHeading: "Included in every DevOps engagement",
     deliverables: [
-      "CI/CD pipelines built with GitHub Actions",
-      "Hosting set up on Vercel or AWS",
-      "Infrastructure as code with Terraform",
-      "Docker images so builds behave the same everywhere",
+      "CI/CD pipelines, so every update ships the same way every time",
+      "Hosting set up on reliable cloud infrastructure",
+      "Infrastructure as code, so your setup is repeatable and documented",
+      "Containerised builds, so they behave the same everywhere",
       "Uptime monitoring, so an outage is noticed rather than reported to you",
       "Hosting migrations, including domain, SSL and automatic deployments",
       "Optional care plan covering updates, backups and edits",
@@ -361,7 +361,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Build",
-        line: "Infrastructure is written as code with Terraform, not clicked together by hand.",
+        line: "Infrastructure is written as code, not clicked together by hand.",
       },
       {
         title: "Test",
@@ -369,7 +369,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Deploy",
-        line: "Every update ships through GitHub Actions. No manual uploads, no surprises.",
+        line: "Every update ships through an automated pipeline. No manual uploads, no surprises.",
       },
       {
         title: "Monitor",
@@ -409,7 +409,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Where will our site be hosted?",
         answer:
-          "On Vercel or AWS, depending on what the project needs. The hosting accounts are registered in your name and billed at cost.",
+          "On established cloud hosting, chosen to suit what the project needs. The hosting accounts are registered in your name and billed at cost.",
       },
       {
         question: "What is CI/CD and why does it matter?",
@@ -431,7 +431,7 @@ export const servicePages: ServicePage[] = [
     heading: "Logo and brand design in Johannesburg",
     metaTitle: "Logo and Brand Design in Johannesburg | Nkosi Hut",
     metaDescription:
-      "Logos, brand identity packs and UI design in Figma from Nkosi Hut in Johannesburg. Logos from R1,800 and a brand starter pack from R3,500.",
+      "Logos, brand identity packs and UI design from Nkosi Hut in Johannesburg. Logos from R1,800 and a brand starter pack from R3,500.",
     intro:
       "Nkosi Hut designs logos, brand identities and interfaces for South African businesses. We plan the direction with you first, then work through revisions until the detail is right.",
     deliverablesHeading: "Included in every design project",
@@ -441,7 +441,7 @@ export const servicePages: ServicePage[] = [
       "Final logo supplied in all the file formats you need",
       "Colour palette and font choices documented",
       "Business card and social media assets in the brand starter pack",
-      "Interface design in Figma for websites and apps",
+      "Interface design for websites and apps, screen by screen",
     ],
     stages: [
       {
@@ -518,7 +518,7 @@ export const servicePages: ServicePage[] = [
       {
         question: "Do you design interfaces as well as logos?",
         answer:
-          "Yes. We design website and app interfaces in Figma, usually alongside a build.",
+          "Yes. We design website and app interfaces, usually alongside a build.",
       },
       {
         question: "Who owns the final design?",
