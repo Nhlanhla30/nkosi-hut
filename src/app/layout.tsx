@@ -21,23 +21,23 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const siteDescription =
-  "Johannesburg software studio building websites, web apps and mobile apps for South African businesses, with automated testing and CI/CD on every build.";
+  "Johannesburg technology partner for small businesses: security checks, AI and automation, website and tech care, and new websites and apps built properly.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nkosihut.co.za"),
   title: {
-    default: "Nkosi Hut | Web, App and Software Development in Johannesburg",
+    default: "Nkosi Hut | Business Technology Partner in Johannesburg",
     template: "%s | Nkosi Hut",
   },
   description: siteDescription,
   keywords: [
-    "software development",
+    "business technology support",
+    "website security review",
+    "POPIA readiness",
+    "business automation",
+    "IT support for small business",
     "web development",
     "mobile app development",
-    "test automation",
-    "QA engineering",
-    "CI/CD",
-    "DevOps",
     "Johannesburg",
     "South Africa",
     "Nkosi Hut",
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     locale: "en_ZA",
     url: "https://nkosihut.co.za",
     siteName: "Nkosi Hut",
-    title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
+    title: "Nkosi Hut | Business Technology Partner in Johannesburg",
     description: siteDescription,
     // No images entry: opengraph-image.tsx in this directory supplies the
     // image for every route that does not define its own.
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nkosi Hut | Web, App and Software Development in Johannesburg",
+    title: "Nkosi Hut | Business Technology Partner in Johannesburg",
     description: siteDescription,
     // twitter-image.tsx supplies the card image.
   },

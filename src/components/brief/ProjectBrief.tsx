@@ -24,12 +24,7 @@ import {
   type BriefQuestion,
   type BriefStep,
 } from "@/content/brief";
-import {
-  getPackage,
-  packageForSecurityKind,
-  SECURITY_KIND_ID,
-  type BriefPackage,
-} from "@/content/packages";
+import { getPackage, type BriefPackage } from "@/content/packages";
 import { FORMSPREE_ENDPOINT, siteConfig, whatsappLink } from "@/lib/constants";
 
 type Answers = Record<string, string | string[]>;
@@ -51,10 +46,17 @@ function matchesCondition(
   condition: NonNullable<BriefQuestion["showWhen"]>
 ): boolean {
   const raw = answers[condition.id];
-  const value = typeof raw === "string" ? raw : "";
-  return Array.isArray(condition.equals)
-    ? condition.equals.includes(value)
-    : value === condition.equals;
+  const wanted = Array.isArray(condition.equals)
+    ? condition.equals
+    : [condition.equals];
+
+  // A multi answer matches when any one of its selections is wanted, which is
+  // what gates the authorisation checkbox on "Website" or "Web app" being
+  // among the things to check.
+  if (Array.isArray(raw)) {
+    return raw.some((item) => wanted.includes(item));
+  }
+  return typeof raw === "string" && wanted.includes(raw);
 }
 
 function visibleQuestions(step: BriefStep, answers: Answers): BriefQuestion[] {
@@ -228,13 +230,6 @@ export function ProjectBrief() {
       return next;
     });
 
-    // Picking a priced review on the security branch is the same choice as
-    // arriving with that package, so it sets one. "Not sure" clears it.
-    if (id === SECURITY_KIND_ID) {
-      const matched = packageForSecurityKind(displayValue(value));
-      setPackageId(matched ? matched.id : null);
-    }
-
     // Switching away from the branch a package belongs to drops the package.
     if (id === "projectType") {
       setPackageId((currentId) => {
@@ -307,18 +302,9 @@ export function ProjectBrief() {
   };
 
   // Drops the package and returns to the start. Answers it preset are left
-  // alone, since they are valid answers in their own right, but the security
-  // branch choice goes with it: that answer is the package.
+  // alone, since they are valid answers in their own right.
   const clearPackage = () => {
     setPackageId(null);
-    setAnswers((prev) => {
-      if (!(SECURITY_KIND_ID in prev)) {
-        return prev;
-      }
-      const next = { ...prev };
-      delete next[SECURITY_KIND_ID];
-      return next;
-    });
     goTo(0);
   };
 

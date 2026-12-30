@@ -11,7 +11,7 @@ import {
 import { Reveal } from "@/components/ui/Reveal";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { siteConfig, credentials } from "@/lib/constants";
-import { servicePages } from "@/content/services";
+import { serviceGroups } from "@/lib/constants";
 
 // Principles describe how the studio actually works, and each one is
 // something a client can hold us to on their own project. No invented
@@ -54,18 +54,20 @@ export default function AboutPage() {
             <div className="max-w-[720px]">
               <span className="section-label">About Nkosi Hut</span>
               <h1 className="mt-5 text-[clamp(2.4rem,5vw,3.5rem)] font-bold leading-tight tracking-tight text-ink">
-                A Johannesburg software studio built around quality
+                A Johannesburg technology partner for small businesses
               </h1>
               <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-secondary">
-                Nkosi Hut builds, tests and ships websites and apps for South
-                African businesses. We design the thing, write the code, write
-                the tests, and put it live through a pipeline that checks every
-                change before your customers see it.
+                Most small businesses run on technology nobody is really
+                looking after. The website has not been updated in a year, the
+                logins are shared, the backups have never been tested, and the
+                same jobs get done by hand every week. We take that on.
               </p>
               <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-secondary">
-                Quality engineering is built into how we work rather than added
-                at the end. That is the difference between software that looks
-                finished and software that keeps working after launch.
+                Nkosi Hut secures, automates and looks after the technology
+                your business runs on, and builds new websites and apps when
+                you need them. Quality engineering is built into how we work
+                rather than added at the end, which is the difference between
+                software that looks finished and software that keeps working.
               </p>
             </div>
           </Reveal>
@@ -111,27 +113,27 @@ export default function AboutPage() {
             <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
               <span className="section-label">What we do</span>
               <h2 className="mt-5 text-[clamp(2rem,4vw,3rem)] font-bold leading-tight tracking-tight text-ink">
-                Everything we do, start to finish
+                Four ways we look after your technology
               </h2>
               <p className="mt-5 text-[1rem] leading-relaxed text-ink-secondary">
-                We design, build, test and ship digital products, and we keep
-                them running after launch.
+                Protecting what you have, saving you time, keeping it all
+                running, and building new things when you need them.
               </p>
             </div>
           </Reveal>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {servicePages.map((page, i) => (
-              <Reveal key={page.slug} delay={i * 0.06} className="h-full">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {serviceGroups.map((group, i) => (
+              <Reveal key={group.id} delay={i * 0.06} className="h-full">
                 <Link
-                  href={`/services/${page.slug}`}
+                  href={group.flagship.href}
                   className="group flex h-full flex-col rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_14px_36px_rgba(16,32,26,0.08)]"
                 >
                   <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
-                    {page.navLabel}
+                    {group.title}
                   </h3>
                   <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-ink-secondary">
-                    {page.intro.split(". ")[0]}.
+                    {group.promise}
                   </p>
                   <span className="mt-7 inline-flex items-center gap-1.5 self-start text-[0.875rem] font-semibold text-brand-primary">
                     Learn more

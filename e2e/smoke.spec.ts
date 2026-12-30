@@ -195,3 +195,124 @@ test("no tool or tech-stack names in visitor-facing copy", async ({
     }
   }
 });
+
+// The repositioning added three service pages and a box that every service
+// page is supposed to open with. Both are easy to half-finish: a page can
+// ship with content but no plain-English box, and nothing else would notice.
+const NEW_SERVICE_PAGES = [
+  { path: "/services/popia-readiness", heading: "POPIA readiness" },
+  { path: "/services/ai-automation", heading: "AI and automation" },
+  { path: "/services/managed-care", heading: "business tech care" },
+];
+
+for (const { path, heading } of NEW_SERVICE_PAGES) {
+  test(`${path} renders with its heading and plain-English box`, async ({
+    page,
+  }) => {
+    await stubAnalytics(page);
+
+    const response = await page.goto(path);
+    expect(response?.status(), `${path} should return 200`).toBe(200);
+
+    const h1 = page.locator("h1");
+    await expect(h1).toBeVisible();
+    await expect(h1).toContainText(heading, { ignoreCase: true });
+
+    // Scoped to the box: "What you get" is also a section eyebrow further
+    // down every service page, so an unscoped lookup matches twice.
+    const box = page.locator("[data-plain-english]");
+    await expect(box).toBeVisible();
+    await expect(
+      box.getByRole("heading", { name: "In plain English" })
+    ).toBeVisible();
+
+    for (const term of [
+      "Who it is for",
+      "What you get",
+      "What it costs to start",
+    ]) {
+      await expect(box.getByText(term, { exact: true })).toBeVisible();
+    }
+  });
+}
+
+// POPIA is the one place where overclaiming would be a real problem for a
+// client, so the attorney wording is asserted rather than trusted.
+test("the POPIA page sends legal documents to an attorney", async ({
+  page,
+}) => {
+  await stubAnalytics(page);
+  await page.goto("/services/popia-readiness");
+
+  const body = await page.locator("body").innerText();
+  expect(body.toLowerCase()).toContain("attorney");
+
+  // The compliance question has to be answered honestly, not dodged.
+  await expect(
+    page.getByRole("heading", {
+      name: "Will this make my business POPIA compliant?",
+    })
+  ).toBeVisible();
+
+  // The phrase itself is unavoidable, because the question asks it. What
+  // matters is that the answer refuses the claim rather than dodging it.
+  expect(body).toContain(
+    "Compliance is your business's ongoing responsibility"
+  );
+  expect(body.toLowerCase()).not.toContain("we will make you popia compliant");
+});
+
+test("the homepage shows the four service groups", async ({ page }) => {
+  await stubAnalytics(page);
+  await page.goto("/");
+
+  const section = page.locator("#services");
+  const groups = section.locator("[data-service-groups] > div");
+  await expect(groups).toHaveCount(4);
+
+  for (const title of [
+    "Protect your business",
+    "Save time with AI and automation",
+    "Keep everything running",
+    "Build something new",
+  ]) {
+    await expect(
+      section.getByRole("heading", { name: title, exact: true })
+    ).toBeVisible();
+  }
+
+  // The quieter row sits outside the four, on purpose.
+  await expect(
+    section.getByRole("heading", { name: "For software teams" })
+  ).toBeVisible();
+});
+
+// "How we use it ourselves" is fed by an array that is deliberately empty
+// until the first automation is actually built. An empty array must render
+// nothing at all: a heading over no cards would be worse than silence, and
+// is exactly the kind of placeholder that survives to production.
+test("the AI page omits the own-automations section while it is empty", async ({
+  page,
+}) => {
+  await stubAnalytics(page);
+  await page.goto("/services/ai-automation");
+
+  await expect(
+    page.getByText("How we use it ourselves", { exact: true })
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", {
+      name: "The automations we run inside Nkosi Hut",
+    })
+  ).toHaveCount(0);
+
+  // The block that used to admit there was nothing to show is gone too, and
+  // no empty "Relevant work" shell may be left standing in its place.
+  await expect(page.getByText("Relevant work")).toHaveCount(0);
+  const body = await page.locator("body").innerText();
+  expect(body).not.toContain("We do not have automation projects");
+
+  // The rest of the page still has to be there.
+  await expect(page.locator("[data-plain-english]")).toBeVisible();
+  await expect(page.locator("#pricing")).toBeVisible();
+});

@@ -6,7 +6,7 @@
 // renamed or removed throws at module load, which fails the build: that is
 // deliberate, because a silently dropped package is worse than a loud stop.
 
-import { pricing } from "@/lib/constants";
+import { pricingGroups } from "@/lib/constants";
 import { getServicePage } from "@/content/services";
 
 export type BriefPackage = {
@@ -22,20 +22,31 @@ export type BriefPackage = {
 
 type Tier = { name: string; price: string };
 
-// The homepage pricing array is "as const", so its tier names are a literal
-// union. Typing the lookup against it turns a renamed tier into a compile
-// error from tsc, naming the file and the string, instead of a crash during
-// the build's page-data pass.
-type HomepageTierName = (typeof pricing)[number]["name"];
+// The homepage pricing data is "as const", so its tier names are a literal
+// union across every group. Typing the lookup against it turns a renamed tier
+// into a compile error from tsc, naming the file and the string, instead of a
+// crash during the build's page-data pass.
+type HomepageTierName =
+  (typeof pricingGroups)[number]["tiers"][number]["name"];
+
+// Built with a loop rather than flatMap: pricingGroups is a readonly tuple of
+// differently shaped groups, and mapping over that union of tuple types is
+// what tsc cannot resolve.
+const homepageTiers: Tier[] = [];
+for (const group of pricingGroups) {
+  for (const item of group.tiers) {
+    homepageTiers.push({ name: item.name, price: item.price });
+  }
+}
 
 function homepageTier(name: HomepageTierName): Tier {
-  const tier = pricing.find((item) => item.name === name);
+  const tier = homepageTiers.find((item) => item.name === name);
   if (!tier) {
     throw new Error(
       `Brief package references a homepage pricing tier that no longer exists: ${name}`
     );
   }
-  return { name: tier.name, price: tier.price };
+  return tier;
 }
 
 // Service page pricing is not "as const", so its labels are plain strings and
@@ -102,33 +113,47 @@ const DEFINITIONS: {
     tier: () => serviceTier("security-review", "App security review"),
     presets: {},
   },
+  {
+    id: "business-security-checkup",
+    serviceSlug: "security-review",
+    tier: () => serviceTier("security-review", "Business security check-up"),
+    presets: {},
+  },
+  {
+    id: "popia-readiness",
+    serviceSlug: "popia-readiness",
+    tier: () => serviceTier("popia-readiness", "POPIA readiness"),
+    presets: {},
+  },
+  {
+    id: "ai-workflow-audit",
+    serviceSlug: "ai-automation",
+    tier: () => serviceTier("ai-automation", "AI workflow audit"),
+    presets: {},
+  },
+  {
+    id: "ai-workshop",
+    serviceSlug: "ai-automation",
+    tier: () => serviceTier("ai-automation", "AI training for your team"),
+    presets: {},
+  },
+  {
+    id: "business-care",
+    serviceSlug: "managed-care",
+    tier: () => serviceTier("managed-care", "Business tech care"),
+    presets: {},
+  },
 ];
-
-export const SECURITY_SERVICE_SLUG = "security-review";
-
-// Answer id on the security branch whose options are the security package
-// labels, so choosing one there is the same as arriving with that package.
-export const SECURITY_KIND_ID = "securityReviewKind";
-
-export const SECURITY_KIND_UNSURE = "Not sure";
 
 export const briefPackages: BriefPackage[] = DEFINITIONS.map((def) => {
   const tier = def.tier();
-  const label = `${tier.name}, ${tier.price}`;
-  const presets = { ...def.presets };
-
-  // A security package and the first question on that branch are the same
-  // choice, so each implies the other.
-  if (def.serviceSlug === SECURITY_SERVICE_SLUG) {
-    presets[SECURITY_KIND_ID] = label;
-  }
 
   return {
     id: def.id,
     name: tier.name,
-    label,
+    label: `${tier.name}, ${tier.price}`,
     serviceSlug: def.serviceSlug,
-    presets,
+    presets: { ...def.presets },
   };
 });
 
@@ -136,26 +161,4 @@ export function getPackage(
   id: string | null | undefined
 ): BriefPackage | undefined {
   return id ? briefPackages.find((item) => item.id === id) : undefined;
-}
-
-const securityPackages = briefPackages.filter(
-  (item) => item.serviceSlug === SECURITY_SERVICE_SLUG
-);
-
-// Options for the "Which review do you need?" question, in price order, with
-// an unpriced escape hatch at the end.
-export const SECURITY_KIND_OPTIONS: string[] = [
-  ...securityPackages.map((item) => item.label),
-  SECURITY_KIND_UNSURE,
-];
-
-// The option that should also reveal the logins, payments and personal
-// information question.
-export const SECURITY_KIND_APP_REVIEW =
-  getPackage("app-security-review")?.label ?? "";
-
-export function packageForSecurityKind(
-  value: string
-): BriefPackage | undefined {
-  return securityPackages.find((item) => item.label === value);
 }

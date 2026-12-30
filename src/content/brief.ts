@@ -7,13 +7,6 @@
 // Honesty rules: nothing here promises a turnaround time, a guarantee or a
 // result. The brief gathers what is needed to prepare a fixed quote.
 
-import {
-  SECURITY_KIND_APP_REVIEW,
-  SECURITY_KIND_ID,
-  SECURITY_KIND_OPTIONS,
-  SECURITY_KIND_UNSURE,
-} from "@/content/packages";
-
 export type BriefQuestion = {
   // Key in the answers object. Also the localStorage shape, so renaming one
   // invalidates saved drafts, which is handled by the version key below.
@@ -43,20 +36,22 @@ export type BriefStep = {
 
 // Bumped when question ids change, so an old saved draft is discarded rather
 // than restored into a flow it no longer fits.
-export const BRIEF_STORAGE_KEY = "nkosi-hut-brief-v2";
+export const BRIEF_STORAGE_KEY = "nkosi-hut-brief-v3";
 
 // ---------------------------------------------------------------------------
 // Step 1: what the project is
 // ---------------------------------------------------------------------------
 
 export const briefTypes = [
+  "Protect my business (security or POPIA)",
+  "AI and automation",
+  "Look after my tech (care plans)",
   "Website",
   "Web app or business system",
   "Mobile app",
+  "Logo or branding",
   "Testing and QA",
   "DevOps and cloud",
-  "Logo or branding",
-  "Security review",
   "Not sure yet",
 ] as const;
 
@@ -78,7 +73,12 @@ export const SERVICE_SLUG_TO_TYPE: Record<string, BriefType> = {
   "testing-qa": "Testing and QA",
   "devops-cloud": "DevOps and cloud",
   design: "Logo or branding",
-  "security-review": "Security review",
+  // Security and POPIA share one branch, because a visitor rarely knows
+  // which of the two their problem is until we have looked.
+  "security-review": "Protect my business (security or POPIA)",
+  "popia-readiness": "Protect my business (security or POPIA)",
+  "ai-automation": "AI and automation",
+  "managed-care": "Look after my tech (care plans)",
 };
 
 // ---------------------------------------------------------------------------
@@ -317,49 +317,146 @@ export const BRANCH_QUESTIONS: Record<BriefType, BriefQuestion[]> = {
     },
   ],
 
-  "Security review": [
+  "Protect my business (security or POPIA)": [
     {
-      id: SECURITY_KIND_ID,
-      label: "Which review do you need?",
-      type: "choice",
-      options: SECURITY_KIND_OPTIONS,
+      id: "protectScope",
+      label: "What would you like us to check?",
+      type: "multi",
+      hint: "Choose as many as apply.",
+      options: [
+        "Website",
+        "Web app or online system",
+        "Email and accounts",
+        "Staff laptops and phones",
+        "POPIA readiness",
+        "Not sure",
+      ],
       required: true,
     },
     {
-      id: "securityTarget",
-      label: "What is the link to the site or app?",
+      id: "protectTeamSize",
+      label: "How many people work in the business?",
+      type: "choice",
+      options: ["Just me", "2 to 5", "6 to 20", "More than 20"],
+      required: true,
+    },
+    {
+      id: "personalInfo",
+      label: "Do you collect customer personal information?",
+      type: "choice",
+      hint: "Names, phone numbers, addresses, ID numbers or payment details.",
+      options: ["Yes", "No", "Not sure"],
+      required: true,
+    },
+    {
+      id: "protectTarget",
+      label: "What is the link to your website or app?",
       type: "text",
       inputType: "url",
       placeholder: "https://",
-      required: true,
+      hint: "Optional. Leave this blank if you do not have one yet.",
     },
     {
-      id: "builtWith",
-      label: "How was it built?",
-      type: "choice",
-      options: ["An AI tool", "A developer", "A website builder", "Not sure"],
-      required: true,
-    },
-    {
-      id: "sensitiveData",
-      label: "Does it handle any of these?",
-      type: "multi",
-      hint: "Choose as many as apply.",
-      options: ["Logins", "Payments", "Personal information"],
-      // A website audit covers sites without logins or databases, so this
-      // only applies to the app review and to visitors who are not sure yet.
-      showWhen: {
-        id: SECURITY_KIND_ID,
-        equals: [SECURITY_KIND_APP_REVIEW, SECURITY_KIND_UNSURE],
-      },
-    },
-    {
+      // Only asked once a website or an app is actually in scope. Checking
+      // email accounts or staff devices is work on systems the owner is
+      // sitting in front of, so the written authorisation belongs with the
+      // things we would be testing from the outside.
       id: "securityAuthorisation",
       label: "Authorisation",
       type: "consent",
       required: true,
       consentText:
         "I own this site or app, or I am authorised to request a security review of it.",
+      showWhen: {
+        id: "protectScope",
+        equals: ["Website", "Web app or online system"],
+      },
+    },
+  ],
+
+  "AI and automation": [
+    {
+      id: "aiTasks",
+      label: "Which tasks take up the most time?",
+      type: "multi",
+      hint: "Choose as many as apply.",
+      options: [
+        "Answering customer questions",
+        "Quotes",
+        "Invoices and payment reminders",
+        "Emails",
+        "Bookings",
+        "Data entry",
+        "Other",
+      ],
+      required: true,
+    },
+    {
+      id: "aiTasksOther",
+      label: "Tell us about the other task",
+      type: "text",
+      required: true,
+      showWhen: { id: "aiTasks", equals: "Other" },
+    },
+    {
+      id: "aiTools",
+      label: "Which tools do you use now?",
+      type: "multi",
+      hint: "Choose as many as apply.",
+      options: [
+        "WhatsApp",
+        "Email",
+        "Excel or Google Sheets",
+        "Accounting software",
+        "Other",
+      ],
+      required: true,
+    },
+    {
+      id: "aiUserCount",
+      label: "How many people would use it?",
+      type: "choice",
+      options: ["Just me", "2 to 5", "6 to 20", "More than 20"],
+      required: true,
+    },
+  ],
+
+  "Look after my tech (care plans)": [
+    {
+      id: "careScope",
+      label: "What should we look after?",
+      type: "multi",
+      hint: "Choose as many as apply.",
+      options: [
+        "Website",
+        "Business email and accounts",
+        "Backups",
+        "Staff laptops and phones",
+      ],
+      required: true,
+    },
+    {
+      id: "careTeamSize",
+      label: "How many people work in the business?",
+      type: "choice",
+      options: ["Just me", "2 to 5", "6 to 20", "More than 20"],
+      required: true,
+    },
+    {
+      id: "emailProvider",
+      label: "Which email provider do you use?",
+      type: "choice",
+      hint: "Pick Not sure if you do not know. We can find out.",
+      options: ["Microsoft 365", "Google Workspace", "Other", "Not sure"],
+      required: true,
+    },
+    {
+      id: "careTarget",
+      label: "What is the link to your website?",
+      type: "text",
+      inputType: "url",
+      placeholder: "https://",
+      hint: "Optional. Leave this blank if you do not have one yet.",
     },
   ],
 

@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { siteConfig, credentials, whatsappLink } from "@/lib/constants";
-import { servicePages } from "@/content/services";
+import { serviceGroups } from "@/lib/constants";
 
 // Every entry points somewhere real.
 const footerLinks = {
-  // Built from the content file so a new service page appears here on its own.
-  services: servicePages.map((page) => ({
-    label: page.navLabel,
-    href: `/services/${page.slug}`,
-  })),
+  // The four groups rather than nine pages: the column mirrors how the
+  // homepage is organised, and each group points at the page that leads it.
+  services: [
+    ...serviceGroups.map((group) => ({
+      label: group.title,
+      href: group.flagship.href,
+    })),
+    { label: "All services", href: "/#services" },
+  ],
   company: [
     { label: "About", href: "/about" },
     { label: "Our work", href: "/#work" },

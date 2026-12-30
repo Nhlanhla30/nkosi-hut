@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   siteConfig,
+  serviceGroups,
+  softwareTeamServices,
   whatsappLink,
   FORMSPREE_ENDPOINT,
 } from "@/lib/constants";
@@ -18,13 +20,23 @@ import {
   MessageCircle,
 } from "lucide-react";
 
-// The five live services plus a catch-all. Values are the labels themselves,
-// so the Formspree submission reads as plain English.
+// Grouped the same way the homepage is, so a visitor who arrives from the
+// services section finds the list in the order they just read. Values are the
+// labels themselves, so the Formspree submission reads as plain English.
 const OTHER_OPTION = "Something else";
 
-const serviceOptions = [
-  ...servicePages.map((page) => page.navLabel),
-  OTHER_OPTION,
+const serviceOptionGroups = [
+  ...serviceGroups.map((group) => ({
+    label: group.title,
+    options: [
+      group.flagship.title,
+      ...group.also.map((entry) => entry.title),
+    ],
+  })),
+  {
+    label: "For software teams",
+    options: softwareTeamServices.map((service) => service.title),
+  },
 ];
 
 // Maps the ?service=<slug> parameter that the service pages link with onto
@@ -261,11 +273,16 @@ export default function ContactPage() {
                       <option value="" disabled>
                         Select a service...
                       </option>
-                      {serviceOptions.map((service) => (
-                        <option key={service} value={service}>
-                          {service}
-                        </option>
+                      {serviceOptionGroups.map((group) => (
+                        <optgroup key={group.label} label={group.label}>
+                          {group.options.map((service) => (
+                            <option key={service} value={service}>
+                              {service}
+                            </option>
+                          ))}
+                        </optgroup>
                       ))}
+                      <option value={OTHER_OPTION}>{OTHER_OPTION}</option>
                     </select>
                     {/* Custom chevron */}
                     <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-ink-secondary">
