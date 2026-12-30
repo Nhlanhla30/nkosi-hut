@@ -7,14 +7,14 @@ import {
   Award,
   BadgeCheck,
   FlaskConical,
-  GitBranch,
   Landmark,
+  ShieldCheck,
 } from "lucide-react";
 import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
 
 const proofPoints = [
   { icon: FlaskConical, label: "Automated tests on every build" },
-  { icon: GitBranch, label: "Deployed through CI/CD pipelines" },
+  { icon: ShieldCheck, label: "Testing led by an ISTQB certified tester" },
   { icon: BadgeCheck, label: "Registered South African company" },
   { icon: Landmark, label: "CSD registered supplier" },
   { icon: Award, label: "B-BBEE Level 1" },
@@ -36,7 +36,7 @@ export function Hero() {
               transition={{ duration: 0.6, ease }}
               className="section-label"
             >
-              Software studio in Johannesburg
+              Johannesburg technology partner for small businesses
             </motion.span>
 
             <motion.h1
@@ -45,9 +45,8 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.12, ease }}
               className="mt-6 text-[clamp(2.5rem,5.4vw,4.25rem)] font-bold leading-[1.06] tracking-tight text-ink"
             >
-              Software built{" "}
-              <span className="text-brand-primary">properly</span>, from first
-              line to launch.
+              Your business technology, done{" "}
+              <span className="text-brand-primary">properly</span>.
             </motion.h1>
 
             <motion.p
@@ -56,10 +55,10 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.24, ease }}
               className="mt-7 max-w-[560px] text-[clamp(1rem,1.3vw,1.125rem)] leading-[1.7] text-ink-secondary"
             >
-              Nkosi Hut designs, builds, tests and deploys websites, web apps
-              and mobile apps for South African businesses. Automated testing
-              and CI/CD pipelines come standard on every project, not as an
-              extra.
+              We check your website and systems for security gaps, set up AI
+              and automation that takes repetitive work off your hands, and
+              look after everything once it is running. When you need
+              something new, we build it, test it and launch it.
             </motion.p>
 
             <motion.div
@@ -72,17 +71,17 @@ export function Hero() {
                 href="/start"
                 className="group inline-flex items-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
               >
-                Plan your project
+                Tell us what you need
                 <ArrowRight
                   size={16}
                   className="transition-transform duration-200 group-hover:translate-x-1"
                 />
               </Link>
               <Link
-                href="/#work"
+                href="/#services"
                 className="inline-flex items-center gap-2 rounded-lg border border-brand-primary bg-white px-7 py-3.5 text-[0.95rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
               >
-                See our work
+                See our services
               </Link>
             </motion.div>
 

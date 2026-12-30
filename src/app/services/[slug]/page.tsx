@@ -153,6 +153,11 @@ export default async function ServicePage({
 
   const quoteHref = `/start?service=${page.slug}`;
 
+  // Both of these sections are optional, and an empty one would render as a
+  // heading over nothing, which the design rules rule out.
+  const ownAutomations = page.ownAutomations ?? [];
+  const showWork = Boolean(project || page.workFallback);
+
   return (
     <>
       <script
@@ -172,6 +177,42 @@ export default async function ServicePage({
               <p className="mt-6 text-[1.0625rem] leading-relaxed text-ink-secondary">
                 {page.intro}
               </p>
+
+              {/* The box every service page opens with. Three questions a
+                  visitor actually has, answered before anything else. */}
+              <div
+                data-plain-english
+                className="mt-9 rounded-2xl border border-line bg-surface p-[clamp(20px,3vw,32px)]"
+              >
+                <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-secondary">
+                  In plain English
+                </h2>
+                <dl className="mt-6 flex flex-col gap-5">
+                  {[
+                    { term: "Who it is for", detail: page.plainEnglish.who },
+                    { term: "What you get", detail: page.plainEnglish.get },
+                    {
+                      term: "What it costs to start",
+                      detail: page.plainEnglish.from,
+                    },
+                  ].map((row) => (
+                    <div key={row.term}>
+                      <dt className="text-[0.875rem] font-semibold text-ink">
+                        {row.term}
+                      </dt>
+                      <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                        {row.detail}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                {page.plainEnglish.note && (
+                  <p className="mt-6 border-t border-line-strong pt-5 text-[0.875rem] leading-relaxed text-ink-secondary">
+                    {page.plainEnglish.note}
+                  </p>
+                )}
+              </div>
+
               <Link
                 href={quoteHref}
                 className="group mt-9 inline-flex items-center gap-2 rounded-lg bg-brand-primary px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-200 hover:bg-brand-primary-dark"
@@ -243,6 +284,7 @@ export default async function ServicePage({
       </section>
 
       {/* ---- Relevant work ---- */}
+      {showWork && (
       <section className="bg-surface py-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
@@ -312,9 +354,54 @@ export default async function ServicePage({
           </Reveal>
         </div>
       </section>
+      )}
+
+      {/* ---- How we use it ourselves ---- */}
+      {ownAutomations.length > 0 && (
+        <section className="bg-surface py-[clamp(64px,9vw,104px)]">
+          <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
+            <Reveal>
+              <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
+                <span className="section-label">How we use it ourselves</span>
+                <h2 className="mt-5 text-[clamp(1.75rem,3.2vw,2.5rem)] font-bold leading-tight tracking-tight text-ink">
+                  The automations we run inside Nkosi Hut
+                </h2>
+              </div>
+            </Reveal>
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {ownAutomations.map((item, i) => (
+                <Reveal key={item.title} delay={i * 0.06} className="h-full">
+                  <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-8">
+                    <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-tight text-ink">
+                      {item.title}
+                    </h3>
+                    <dl className="mt-6 flex flex-1 flex-col gap-5">
+                      {[
+                        { term: "The problem", detail: item.problem },
+                        { term: "What it does", detail: item.whatItDoes },
+                        { term: "The result", detail: item.result },
+                      ].map((row) => (
+                        <div key={row.term}>
+                          <dt className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-ink-secondary">
+                            {row.term}
+                          </dt>
+                          <dd className="mt-2 text-[0.9375rem] leading-relaxed text-ink-secondary">
+                            {row.detail}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ---- Pricing ---- */}
-      <section className="py-[clamp(64px,9vw,104px)]">
+      <section id="pricing" className="scroll-mt-28 py-[clamp(64px,9vw,104px)]">
         <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
           <Reveal>
             <div className="mb-[clamp(40px,5vw,64px)] max-w-[640px]">
@@ -455,6 +542,32 @@ export default async function ServicePage({
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ---- For your technical team ---- */}
+      {/* The one place on the site where technical language is allowed, and
+          concepts only: naming tooling here would fail the smoke test that
+          keeps product names out of visitor-facing copy. */}
+      <section className="pb-[clamp(64px,9vw,104px)]">
+        <div className="mx-auto max-w-[1200px] px-[clamp(20px,5vw,80px)]">
+          <Reveal>
+            <div className="mx-auto max-w-[820px] border-t border-line pt-10">
+              <h2 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-ink-secondary">
+                For your technical team
+              </h2>
+              <ul className="mt-5 flex flex-col gap-2.5">
+                {page.technicalNotes.map((note) => (
+                  <li
+                    key={note}
+                    className="text-[0.9375rem] leading-relaxed text-ink-secondary"
+                  >
+                    {note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 

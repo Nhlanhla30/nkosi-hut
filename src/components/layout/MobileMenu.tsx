@@ -6,8 +6,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Mail, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { navLinks, siteConfig, whatsappLink } from "@/lib/constants";
-import { servicePages } from "@/content/services";
+import {
+  navLinks,
+  serviceGroups,
+  siteConfig,
+  softwareTeamServices,
+  whatsappLink,
+} from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 // The mobile menu is rendered as a sibling of the navbar, never inside it.
@@ -215,12 +220,28 @@ export function MobileMenu({
     },
   });
 
-  const branchItems = [
-    { label: "Overview", href: SERVICES_HREF },
-    ...servicePages.map((page) => ({
-      label: page.navLabel,
-      href: `/services/${page.slug}`,
+  // Grouped the same way the homepage is, so the branch reads as the four
+  // things we do rather than a flat list of nine pages. A group heading is
+  // not a link: tapping the group name would land somewhere arbitrary.
+  const branchGroups = [
+    { heading: null, items: [{ label: "Overview", href: SERVICES_HREF }] },
+    ...serviceGroups.map((group) => ({
+      heading: group.title,
+      items: [
+        { label: group.flagship.title, href: group.flagship.href },
+        ...group.also.map((entry) => ({
+          label: entry.title,
+          href: entry.href,
+        })),
+      ],
     })),
+    {
+      heading: "For software teams",
+      items: softwareTeamServices.map((service) => ({
+        label: service.title,
+        href: service.href,
+      })),
+    },
   ];
 
   return (
@@ -332,36 +353,57 @@ export function MobileMenu({
                             }}
                             className="overflow-hidden"
                           >
-                            <ul className="pb-3">
-                              {branchItems.map((item) => {
-                                const itemCurrent = pathname === item.href;
-                                return (
-                                  <li key={item.href} className="relative pl-16">
-                                    {/* Trace out from the rail to the node */}
-                                    <span
-                                      aria-hidden="true"
-                                      className="absolute left-[6px] top-1/2 h-px w-[38px] bg-line"
-                                    />
-                                    <RailNode current={itemCurrent} size="sm" />
-                                    <Link
-                                      href={item.href}
-                                      onClick={onClose}
-                                      aria-current={
-                                        itemCurrent ? "page" : undefined
-                                      }
-                                      className={cn(
-                                        "block py-2.5 text-[1rem] leading-snug",
-                                        itemCurrent
-                                          ? "font-semibold text-brand-primary"
-                                          : "text-ink-secondary"
-                                      )}
-                                    >
-                                      {item.label}
-                                    </Link>
-                                  </li>
-                                );
-                              })}
-                            </ul>
+                            <div className="pb-3">
+                              {branchGroups.map((group, groupIndex) => (
+                                <div
+                                  key={group.heading ?? "overview"}
+                                  className={groupIndex > 0 ? "mt-4" : ""}
+                                >
+                                  {group.heading && (
+                                    <p className="pb-1 pl-16 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-muted">
+                                      {group.heading}
+                                    </p>
+                                  )}
+                                  <ul>
+                                    {group.items.map((item) => {
+                                      const itemCurrent =
+                                        pathname === item.href;
+                                      return (
+                                        <li
+                                          key={item.href}
+                                          className="relative pl-16"
+                                        >
+                                          {/* Trace out from the rail to the node */}
+                                          <span
+                                            aria-hidden="true"
+                                            className="absolute left-[6px] top-1/2 h-px w-[38px] bg-line"
+                                          />
+                                          <RailNode
+                                            current={itemCurrent}
+                                            size="sm"
+                                          />
+                                          <Link
+                                            href={item.href}
+                                            onClick={onClose}
+                                            aria-current={
+                                              itemCurrent ? "page" : undefined
+                                            }
+                                            className={cn(
+                                              "block py-2 text-[0.9375rem] leading-snug",
+                                              itemCurrent
+                                                ? "font-semibold text-brand-primary"
+                                                : "text-ink-secondary"
+                                            )}
+                                          >
+                                            {item.label}
+                                          </Link>
+                                        </li>
+                                      );
+                                    })}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
                           </motion.div>
                         )}
                       </AnimatePresence>

@@ -48,3 +48,13 @@ export async function choose(page: Page, name: string, value: string) {
 export async function tick(page: Page, name: string) {
   await clickCard(page, `input[name="${name}"]`);
 }
+
+// The brief seeds its first answer from ?service= and ?package= in an effect
+// that runs after mount, so clicking Next before it lands fails validation
+// and silently leaves the flow on step one. Every test that walks the brief
+// waits on the seeded answer first.
+export async function waitForPreselectedType(page: Page, value: string) {
+  await expect(
+    page.locator(`input[name="projectType"][value="${value}"]`)
+  ).toBeChecked();
+}

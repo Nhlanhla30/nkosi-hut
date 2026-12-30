@@ -1,18 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import {
-  pricing,
+  pricingGroups,
   pricingNote,
   pricingFinePrint,
   pricingProcurementNote,
 } from "@/lib/constants";
 
-// Three equal cards in the same light card style as the service cards.
-// No "most popular" badge and no tier is visually promoted: every figure is
-// a starting price, and the real number comes from a quote.
+// Grouped the same way the services are, and as hairline rows rather than a
+// wall of cards: fifteen starting prices as cards is a scrolling exercise,
+// and a visitor comparing two of them wants them on adjacent lines. Groups
+// rather than tabs, because tabs hide two thirds of the prices behind a tap
+// on the phone, which is where most of this is read.
 export function Pricing() {
   return (
     <section id="pricing" className="py-[clamp(64px,9vw,104px)]">
@@ -35,39 +37,51 @@ export function Pricing() {
           </div>
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {pricing.map((tier, i) => (
-            <Reveal key={tier.name} delay={i * 0.08} className="h-full">
-              <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_14px_36px_rgba(16,32,26,0.08)]">
-                <h3 className="text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
-                  {tier.name}
+        <div className="flex flex-col gap-6">
+          {pricingGroups.map((group, groupIndex) => (
+            <Reveal key={group.id} delay={groupIndex * 0.06}>
+              <div className="overflow-hidden rounded-2xl border border-line bg-white">
+                <h3 className="border-b border-line bg-surface px-[clamp(20px,3vw,32px)] py-5 text-[1.05rem] font-semibold leading-snug tracking-tight text-ink">
+                  {group.title}
                 </h3>
 
-                <p className="mt-3 text-[clamp(1.6rem,2.6vw,2rem)] font-bold leading-none tracking-tight text-ink">
-                  {tier.price}
-                </p>
+                <ul>
+                  {group.tiers.map((tier) => (
+                    <li
+                      key={tier.name}
+                      className="border-b border-line last:border-b-0"
+                    >
+                      <Link
+                        href={tier.href}
+                        aria-label={`Request a quote for ${tier.name}`}
+                        className="group/tier flex flex-col gap-x-8 gap-y-3 px-[clamp(20px,3vw,32px)] py-6 transition-colors duration-200 hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between"
+                      >
+                        <span className="sm:max-w-[62ch]">
+                          <span className="block text-[1rem] font-semibold leading-snug tracking-tight text-ink">
+                            {tier.name}
+                          </span>
+                          <span className="mt-2 block text-[0.9375rem] leading-relaxed text-ink-secondary">
+                            {tier.line}
+                          </span>
+                        </span>
 
-                <ul className="mt-7 flex flex-1 flex-col gap-3">
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5">
-                      <Check
-                        size={16}
-                        className="mt-0.5 shrink-0 text-brand-primary"
-                        aria-hidden="true"
-                      />
-                      <span className="text-[0.9375rem] leading-relaxed text-ink-secondary">
-                        {feature}
-                      </span>
+                        <span className="flex shrink-0 items-baseline gap-3 sm:flex-col sm:items-end sm:gap-1.5">
+                          <span className="text-[1.125rem] font-bold leading-none tracking-tight text-ink">
+                            {tier.price}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-brand-primary">
+                            Request a quote
+                            <ArrowRight
+                              size={14}
+                              aria-hidden="true"
+                              className="transition-transform duration-200 group-hover/tier:translate-x-1"
+                            />
+                          </span>
+                        </span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
-
-                <Link
-                  href={tier.ctaHref}
-                  className="group mt-8 inline-flex w-full items-center justify-center rounded-lg border border-brand-primary bg-white px-6 py-3 text-[0.9375rem] font-semibold text-brand-primary transition-colors duration-200 hover:bg-surface"
-                >
-                  {tier.ctaLabel}
-                </Link>
               </div>
             </Reveal>
           ))}

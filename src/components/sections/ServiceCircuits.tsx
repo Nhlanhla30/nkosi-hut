@@ -832,3 +832,193 @@ export function SecurityCircuit() {
     </svg>
   );
 }
+
+// -- AI and automation --
+// Several uneven inputs converge on one processing node and leave as a single
+// clean output. Same frame, trace weights and palette as the others.
+export function AutomationCircuit() {
+  return (
+    <svg
+      viewBox="0 0 280 86"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full"
+      aria-hidden="true"
+    >
+      {/* -- Left routing traces -- */}
+      <polyline
+        points="0,22 30,22 30,14 60,14"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="0" y1="40" x2="60" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="0,58 30,58 30,66 60,66"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="30" cy="22" r="2" fill="#176331" />
+      <circle cx="30" cy="58" r="2" fill="#176331" />
+
+      {/* -- Right routing traces -- */}
+      <polyline
+        points="220,14 250,14 250,22 280,22"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="220" y1="40" x2="280" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="220,66 250,66 250,58 280,58"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="250" cy="22" r="2" fill="#176331" />
+      <circle cx="250" cy="58" r="2" fill="#176331" />
+
+      {/* -- Outer frame -- corner brackets in brand lime */}
+      <path d="M 74 8 L 60 8 L 60 22"      stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 8 L 220 8 L 220 22"   stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 60 66 L 60 78 L 74 78"    stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 78 L 220 78 L 220 66" stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="60"  y1="22" x2="60"  y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+      <line x1="220" y1="22" x2="220" y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+      <line x1="60" y1="22" x2="220" y2="22" stroke="#8abe53" strokeWidth="0.75" opacity="0.65" />
+
+      {/* -- Three uneven inputs, converging on the node -- */}
+      <polyline points="66,30 104,30 118,38" stroke="#176331" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+      <line x1="66" y1="44" x2="118" y2="44" stroke="#176331" strokeWidth="0.75" opacity="0.5" />
+      <polyline points="66,58 104,58 118,50" stroke="#176331" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
+      <circle cx="104" cy="30" r="1.5" fill="#8abe53" opacity="0.6" />
+      <circle cx="104" cy="58" r="1.5" fill="#8abe53" opacity="0.6" />
+
+      {/* -- The node that does the work -- */}
+      <polygon
+        points="140,28 154,36 154,52 140,60 126,52 126,36"
+        stroke="#176331"
+        strokeWidth="1"
+        strokeLinejoin="round"
+        opacity="0.75"
+      />
+      <polygon
+        points="140,33.5 149,38.5 149,49.5 140,54.5 131,49.5 131,38.5"
+        stroke="#8abe53"
+        strokeWidth="0.7"
+        strokeLinejoin="round"
+        opacity="0.5"
+      />
+      <circle cx="140" cy="44" r="2.5" fill="#8abe53" opacity="0.85" />
+
+      {/* -- One clean output -- */}
+      <line x1="156" y1="44" x2="204" y2="44" stroke="#176331" strokeWidth="1" strokeLinecap="round" />
+      <circle cx="204" cy="44" r="2.5" fill="#176331" />
+      <line x1="196" y1="32" x2="214" y2="32" stroke="#176331" strokeWidth="0.7" strokeLinecap="round" opacity="0.3" />
+      <line x1="196" y1="56" x2="214" y2="56" stroke="#176331" strokeWidth="0.7" strokeLinecap="round" opacity="0.3" />
+
+      {/* -- Lime halos, matching the other graphics -- */}
+      <g>
+        <circle cx="140" cy="44" r="6"   stroke="#8abe53" strokeWidth="0.8" fill="none" opacity="0.55" />
+        <circle cx="204" cy="44" r="5.5" stroke="#8abe53" strokeWidth="0.6" fill="none" opacity="0.5"  />
+      </g>
+    </svg>
+  );
+}
+
+// -- Website and tech care --
+// A cycle dial on the left, feeding a monitoring pulse on the right: the work
+// goes round on a schedule, and something is always watching.
+export function CareCircuit() {
+  return (
+    <svg
+      viewBox="0 0 280 86"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full"
+      aria-hidden="true"
+    >
+      {/* -- Left routing traces -- */}
+      <polyline
+        points="0,22 30,22 30,14 60,14"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="0" y1="40" x2="60" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="0,58 30,58 30,66 60,66"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="30" cy="22" r="2" fill="#176331" />
+      <circle cx="30" cy="58" r="2" fill="#176331" />
+
+      {/* -- Right routing traces -- */}
+      <polyline
+        points="220,14 250,14 250,22 280,22"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <line x1="220" y1="40" x2="280" y2="40" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" />
+      <polyline
+        points="220,66 250,66 250,58 280,58"
+        stroke="#176331"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="250" cy="22" r="2" fill="#176331" />
+      <circle cx="250" cy="58" r="2" fill="#176331" />
+
+      {/* -- Outer frame -- corner brackets in brand lime */}
+      <path d="M 74 8 L 60 8 L 60 22"      stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 8 L 220 8 L 220 22"   stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 60 66 L 60 78 L 74 78"    stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M 206 78 L 220 78 L 220 66" stroke="#8abe53" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="60"  y1="22" x2="60"  y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+      <line x1="220" y1="22" x2="220" y2="66" stroke="#176331" strokeWidth="0.75" opacity="0.6" />
+      <line x1="60" y1="22" x2="220" y2="22" stroke="#8abe53" strokeWidth="0.75" opacity="0.65" />
+
+      {/* -- Traces into the cycle dial -- */}
+      <polyline points="66,30 76,30 84,36" stroke="#176331" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+      <line x1="66" y1="44" x2="84" y2="44" stroke="#176331" strokeWidth="0.75" opacity="0.5" />
+      <polyline points="66,58 76,58 84,52" stroke="#176331" strokeWidth="0.75" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
+
+      {/* -- The cycle: updates, backups and checks going round -- */}
+      <circle cx="103" cy="44" r="17" stroke="#176331" strokeWidth="1" fill="none" opacity="0.7" />
+      <circle cx="103" cy="44" r="11" stroke="#8abe53" strokeWidth="0.7" fill="none" opacity="0.5" />
+      <circle cx="103" cy="27" r="2.4" fill="#176331" />
+      <circle cx="120" cy="44" r="2.4" fill="#8abe53" />
+      <circle cx="103" cy="61" r="2.4" fill="#176331" />
+      <circle cx="86"  cy="44" r="2.4" fill="#176331" />
+
+      {/* -- Into the monitoring pulse -- */}
+      <line x1="122" y1="44" x2="136" y2="44" stroke="#176331" strokeWidth="0.9" strokeLinecap="round" opacity="0.7" />
+      <polyline
+        points="136,44 150,44 156,33 164,55 170,44 186,44 192,38 197,44 214,44"
+        stroke="#176331"
+        strokeWidth="1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="214" cy="44" r="2" fill="#176331" />
+
+      {/* -- Lime halos, matching the other graphics -- */}
+      <g>
+        <circle cx="103" cy="44" r="21" stroke="#8abe53" strokeWidth="0.6" fill="none" opacity="0.4"  />
+        <circle cx="164" cy="55" r="4"  stroke="#8abe53" strokeWidth="0.7" fill="none" opacity="0.55" />
+      </g>
+    </svg>
+  );
+}
